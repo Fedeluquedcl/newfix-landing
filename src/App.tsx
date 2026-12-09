@@ -2,6 +2,9 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Clock, Shield, MapPin, Wifi, CheckCircle2, ChevronDown, Mail, Instagram, Facebook, Menu, X, Network, Globe, Zap } from 'lucide-react';
 import { NewFixPricingSection, type NewFixPlanProps } from '@/components/ui/animated-glassy-pricing';
 
+// 🎄 Modo navideño — cambiar a false para desactivar
+const CHRISTMAS_MODE = true;
+
 const useScrollAnimation = () => {
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -880,6 +883,244 @@ function GigaredSection() {
   );
 }
 
+// ── Hebras de fibra óptica (esquina inferior izquierda) ──
+type XmasFiber = { d: string; tip: number[]; color: string; gold?: boolean; delay?: number };
+const XMAS_FIBERS: XmasFiber[] = [
+  { d: 'M-8,400 C6,330 -4,270 14,210', tip: [14, 210], color: '#2f7bff' },
+  { d: 'M-6,400 C20,310 10,230 40,150', tip: [40, 150], color: '#3b82f6', delay: 6.4 },
+  { d: 'M-3,400 C28,320 30,220 62,105', tip: [62, 105], color: '#7dd3fc' },
+  { d: 'M0,400 C40,300 30,180 90,60', tip: [90, 60], color: '#5fd0ff', gold: true, delay: 0 },
+  { d: 'M2,400 C48,320 70,230 112,165', tip: [112, 165], color: '#3b82f6' },
+  { d: 'M4,400 C60,330 110,240 150,120', tip: [150, 120], color: '#2f7bff', gold: true },
+  { d: 'M5,400 C66,340 120,280 168,215', tip: [168, 215], color: '#7dd3fc', delay: 3.2 },
+  { d: 'M6,400 C74,345 150,270 200,150', tip: [200, 150], color: '#5fd0ff' },
+  { d: 'M8,400 C80,350 170,290 230,190', tip: [230, 190], color: '#7dd3fc', gold: true, delay: 1.6 },
+  { d: 'M9,400 C78,358 150,320 215,262', tip: [215, 262], color: '#2f7bff' },
+  { d: 'M10,400 C70,360 130,330 190,300', tip: [190, 300], color: '#3b82f6' },
+  { d: 'M12,400 C96,366 200,320 275,232', tip: [275, 232], color: '#5fd0ff', gold: true },
+  { d: 'M14,400 C100,370 220,340 310,270', tip: [310, 270], color: '#5fd0ff', delay: 4.8 },
+  { d: 'M15,400 C104,380 200,362 268,322', tip: [268, 322], color: '#3b82f6' },
+  { d: 'M17,400 C116,386 240,372 335,308', tip: [335, 308], color: '#7dd3fc' },
+  { d: 'M18,400 C120,392 250,388 350,345', tip: [350, 345], color: '#2f7bff', gold: true },
+  { d: 'M20,400 C110,396 210,396 290,378', tip: [290, 378], color: '#5fd0ff' },
+];
+
+const ChristmasFibers = () => (
+  <svg
+    viewBox="0 0 400 400"
+    className="xmas-fibers absolute left-0 bottom-0 w-36 h-36 md:w-[30%] md:h-auto md:max-w-[440px] md:aspect-square pointer-events-none"
+    style={{ overflow: 'visible' }}
+    aria-hidden="true"
+  >
+    <style>{`
+      .xmas-fibers { opacity: 0.75; }
+      .xmas-fibers .pulse { stroke-dasharray: 9 120; stroke-dashoffset: 9; opacity: 0; animation: xmasPulse 8s linear infinite; }
+      .xmas-fibers .tip-glow { opacity: 0; transform-box: fill-box; transform-origin: center; animation: xmasTip 8s ease-out infinite; }
+      @keyframes xmasPulse {
+        0% { stroke-dashoffset: 9; opacity: 0; }
+        3% { opacity: 1; }
+        32% { opacity: 1; }
+        35% { stroke-dashoffset: -100; opacity: 0; }
+        100% { stroke-dashoffset: -100; opacity: 0; }
+      }
+      @keyframes xmasTip {
+        0%, 30% { opacity: 0; transform: scale(0.6); }
+        40% { opacity: 0.9; transform: scale(1); }
+        62%, 100% { opacity: 0; transform: scale(0.6); }
+      }
+      .xmas-tree .halo { opacity: 0.45; animation: xmasHalo 6s ease-in-out infinite alternate; }
+      .xmas-tree .star { animation: xmasStar 3.6s ease-in-out infinite; }
+      .xmas-tree .spark { opacity: 0; animation: xmasSpark 3s ease-in-out infinite; }
+      @keyframes xmasHalo { from { opacity: 0.25; } to { opacity: 0.6; } }
+      @keyframes xmasStar {
+        0%, 100% { opacity: 0.35; transform: scale(0.8); }
+        50% { opacity: 0.95; transform: scale(1.15); }
+      }
+      @keyframes xmasSpark {
+        0%, 100% { opacity: 0; transform: scale(0.4); }
+        50% { opacity: 1; transform: scale(1); }
+      }
+      @media (max-width: 767px) {
+        .xmas-fibers .strand { stroke-width: 2.4; }
+        .xmas-fibers .pulse { stroke-width: 4; }
+        .xmas-fibers circle:not(.tip-glow) { r: 3.5px; }
+        .xmas-fibers .tip-glow { r: 11px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .xmas-fibers .pulse { animation: none; opacity: 0; }
+        .xmas-fibers .tip-glow { animation: none; opacity: 0.55; transform: none; }
+        .xmas-fibers .strand { stroke-opacity: 0.75; }
+        .xmas-tree .halo, .xmas-tree .star { animation: none; }
+        .xmas-tree .spark { animation: none; opacity: 0.55; }
+      }
+    `}</style>
+    {XMAS_FIBERS.map((f, i) => {
+      const tipColor = f.gold ? '#f2cf6b' : '#bfe9ff';
+      return (
+        <g key={i}>
+          <path className="strand" d={f.d} fill="none" stroke={f.color} strokeWidth="1.1" strokeOpacity="0.5" strokeLinecap="round" />
+          <circle cx={f.tip[0]} cy={f.tip[1]} r="1.8" fill={tipColor} opacity="0.8" />
+          {f.delay !== undefined && (
+            <>
+              <path
+                className="pulse"
+                d={f.d}
+                pathLength={100}
+                fill="none"
+                stroke="#d9f3ff"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                style={{ animationDelay: `${f.delay}s`, filter: 'drop-shadow(0 0 3px #5fd0ff)' }}
+              />
+              <circle
+                className="tip-glow"
+                cx={f.tip[0]}
+                cy={f.tip[1]}
+                r="6"
+                fill={tipColor}
+                style={{ animationDelay: `${f.delay}s`, filter: `drop-shadow(0 0 5px ${tipColor})` }}
+              />
+            </>
+          )}
+        </g>
+      );
+    })}
+  </svg>
+);
+
+// ── Árbol con halo, estrella, chispas y fibras que llegan a la base ──
+const XMAS_LINKS: { d: string; color: string; delay?: number }[] = [
+  { d: 'M-265,172 C-160,140 -30,149 40,142.5', color: '#3b82f6', delay: 0.8 },
+  { d: 'M-265,176 C-150,150 -15,150 50,143', color: '#5fd0ff' },
+  { d: 'M-265,180 C-140,158 0,150 60,142.5', color: '#7dd3fc', delay: 4 },
+  { d: 'M-265,184 C-130,166 15,149 70,141', color: '#2f7bff' },
+  { d: 'M-265,188 C-120,174 30,147 80,139', color: '#5fd0ff', delay: 6.4 },
+];
+const XMAS_SPARKS = [
+  [50, 20], [44, 30], [57, 34], [40, 44], [61, 48], [35, 56], [52, 58], [67, 62],
+  [29, 68], [46, 72], [72, 74], [22, 82], [58, 84], [80, 86], [38, 90], [14, 91],
+];
+
+const ChristmasTree = ({ className = '', style }: { className?: string; style?: React.CSSProperties }) => (
+  <div className={`xmas-tree relative ${className}`} style={{ aspectRatio: '2 / 3', ...style }}>
+    <div
+      className="halo absolute"
+      style={{ inset: '6% -15% -2% -15%', background: 'radial-gradient(ellipse 50% 50% at 50% 58%, rgba(40,120,255,0.3), transparent 70%)' }}
+    />
+    <svg
+      viewBox="-250 0 300 150"
+      className="xmas-fibers absolute top-0 h-full"
+      style={{ left: '-250%', width: '300%', overflow: 'visible' }}
+    >
+      {XMAS_LINKS.map((f, i) => (
+        <g key={i}>
+          <path className="strand" d={f.d} fill="none" stroke={f.color} strokeOpacity="0.65" strokeLinecap="round" style={{ strokeWidth: 0.32 }} />
+          {f.delay !== undefined && (
+            <path
+              className="pulse"
+              d={f.d}
+              pathLength={100}
+              fill="none"
+              stroke="#d9f3ff"
+              strokeLinecap="round"
+              style={{ strokeWidth: 0.5, animationDelay: `${f.delay}s`, filter: 'drop-shadow(0 0 1px #5fd0ff)' }}
+            />
+          )}
+        </g>
+      ))}
+    </svg>
+    <img src="/xmas-tree.webp" alt="" className="relative block w-full h-full" />
+    <div className="absolute" style={{ left: '50%', top: '9.6%', width: '30%', aspectRatio: '1', transform: 'translate(-50%, -50%)' }}>
+      <div
+        className="star w-full h-full"
+        style={{ background: 'radial-gradient(circle, rgba(255,228,160,0.85) 0%, rgba(255,200,110,0.25) 30%, transparent 65%)', mixBlendMode: 'screen' }}
+      />
+    </div>
+    {XMAS_SPARKS.map(([x, y], i) => {
+      const size = 3 + (i % 3);
+      const color = i % 2 ? '#bfe9ff' : '#ffe2a0';
+      return (
+        <span
+          key={i}
+          className="spark absolute rounded-full"
+          style={{
+            left: `${x}%`, top: `${y}%`, width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2,
+            background: color, boxShadow: `0 0 6px 1px ${color}`,
+            animationDelay: `${(i * 0.73) % 3.4}s`, animationDuration: `${2.6 + (i % 4) * 0.5}s`,
+          }}
+        />
+      );
+    })}
+  </div>
+);
+
+// ── Hero navideño ──
+const ChristmasHeroSection = () => (
+  <section
+    className="relative min-h-screen md:h-screen overflow-hidden"
+    style={{ background: 'linear-gradient(160deg, #010b18 0%, #021020 50%, #010d1e 100%)' }}
+  >
+    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+      {([[8,12],[18,72],[32,28],[5,55],[46,8],[62,88],[28,90],[85,15],[90,62],[50,42],[35,18],[75,48],[20,82],[65,5],[14,38],[78,30],[42,68],[55,22],[70,78],[12,92],[88,38]]).map(([t,l],i) => (
+        <div key={i} className="absolute rounded-full bg-white"
+          style={{ width:i%3===0?'2px':'1px', height:i%3===0?'2px':'1px', top:`${t}%`, left:`${l}%`, opacity:0.15+(i%4)*0.07 }}/>
+      ))}
+    </div>
+
+    <ChristmasFibers />
+
+    {/* Árbol — escritorio: tercio derecho */}
+    <div
+      className="hidden md:flex absolute right-0 top-0 h-full w-1/3 items-center justify-center pt-20 pb-8 pr-6 pointer-events-none"
+      aria-hidden="true"
+    >
+      <ChristmasTree style={{ width: 'min(100%, calc((100vh - 7rem) * 2 / 3))' }} />
+    </div>
+
+    <div className="relative z-10 md:absolute md:inset-0 flex flex-col items-center md:justify-center pt-28 pb-12 md:py-0">
+      <div className="container mx-auto px-6 text-center">
+        <p className="mb-3" style={{
+          fontFamily: "Georgia, 'Times New Roman', serif",
+          fontStyle: 'italic',
+          fontSize: '1.4rem',
+          color: '#dfc050',
+          letterSpacing: '0.03em',
+        }}>
+          Felices fiestas
+        </p>
+        <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">
+          NEWFIX Fibra
+        </h1>
+        <p className="text-xl md:text-2xl text-white/70 mb-2">
+          Conexión simétrica desde 300 Mbps
+        </p>
+        <p className="text-base md:text-lg text-white/50 mb-10">
+          Florencio Varela · Almirante Brown · Berazategui
+        </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="#planes"
+            className="btn-shine w-full sm:w-auto inline-block bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-10 py-4 rounded-full font-semibold hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 shadow-lg hover:shadow-cyan-500/50 transform hover:scale-105 text-center"
+          >
+            Ver Planes
+          </a>
+          <a
+            href="#cobertura"
+            className="w-full sm:w-auto inline-block border border-white/30 text-white/80 px-10 py-4 rounded-full font-semibold hover:border-cyan-400/60 hover:text-white transition-all duration-300 text-center"
+          >
+            Consultar Cobertura
+          </a>
+        </div>
+      </div>
+
+      {/* Árbol — celular: debajo de los botones */}
+      <div className="md:hidden mt-10 flex justify-center px-8 w-full" aria-hidden="true">
+        <ChristmasTree className="w-64 max-w-full" />
+      </div>
+    </div>
+  </section>
+);
+
 const whatsappSvg = (
   <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
@@ -909,8 +1150,12 @@ function App() {
       {/* ── NAVBAR ── */}
       <nav className="bg-slate-900/90 backdrop-blur-md border-b border-white/10 fixed w-full z-50">
         <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between">
-            <img src="/newfix-logo.webp" alt="Newfix" className="h-8 w-auto" />
+          <div className="flex items-center justify-between py-2">
+            {CHRISTMAS_MODE ? (
+              <img src="/newfix-xmas.webp" alt="Newfix" className="h-10 w-auto -my-1" />
+            ) : (
+              <img src="/newfix-logo.webp" alt="Newfix" className="h-8 w-auto" />
+            )}
             <div className="hidden md:flex items-center space-x-8">
               {navLinks.map(([href, label]) => (
                 <a key={label} href={href} className="text-white/70 hover:text-cyan-400 transition-colors text-sm font-medium">{label}</a>
@@ -920,9 +1165,16 @@ function App() {
                 Portal Cliente
               </a>
             </div>
-            <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              {isMenuOpen ? <X className="h-6 w-6 text-white/70" /> : <Menu className="h-6 w-6 text-white/70" />}
-            </button>
+            {/* Móvil: Portal Cliente + hamburguesa */}
+            <div className="md:hidden flex items-center gap-3">
+              <a href="https://clientes.newfix.net/" target="_blank" rel="noopener noreferrer"
+                className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">
+                Portal Cliente
+              </a>
+              <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                {isMenuOpen ? <X className="h-6 w-6 text-white/70" /> : <Menu className="h-6 w-6 text-white/70" />}
+              </button>
+            </div>
           </div>
           {isMenuOpen && (
             <div className="md:hidden mt-4 pb-4 border-t border-white/10 pt-4">
@@ -939,24 +1191,26 @@ function App() {
       </nav>
 
       {/* ── HERO ── */}
-      <section className="relative h-screen">
-        <HeroCanvas />
-        <div className="absolute inset-0 flex items-center justify-center z-10">
-          <div className="container mx-auto px-6 text-center">
-            <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">NEWFIX Fibra</h1>
-            <p className="text-xl md:text-2xl text-white/70 mb-2">Conexión simétrica desde 300 Mbps</p>
-            <p className="text-base md:text-lg text-white/50 mb-10">Florencio Varela · Almirante Brown · Berazategui</p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href="#planes" className="btn-shine inline-block bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-10 py-4 rounded-full font-semibold hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 shadow-lg hover:shadow-cyan-500/50 transform hover:scale-105">
-                Ver Planes
-              </a>
-              <a href="#cobertura" className="inline-block border border-white/30 text-white/80 px-10 py-4 rounded-full font-semibold hover:border-cyan-400/60 hover:text-white transition-all duration-300">
-                Consultar Cobertura
-              </a>
+      {CHRISTMAS_MODE ? <ChristmasHeroSection /> : (
+        <section className="relative h-screen">
+          <HeroCanvas />
+          <div className="absolute inset-0 flex items-center justify-center z-10">
+            <div className="container mx-auto px-6 text-center">
+              <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">NEWFIX Fibra</h1>
+              <p className="text-xl md:text-2xl text-white/70 mb-2">Conexión simétrica desde 300 Mbps</p>
+              <p className="text-base md:text-lg text-white/50 mb-10">Florencio Varela · Almirante Brown · Berazategui</p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#planes" className="btn-shine inline-block bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-10 py-4 rounded-full font-semibold hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 shadow-lg hover:shadow-cyan-500/50 transform hover:scale-105">
+                  Ver Planes
+                </a>
+                <a href="#cobertura" className="inline-block border border-white/30 text-white/80 px-10 py-4 rounded-full font-semibold hover:border-cyan-400/60 hover:text-white transition-all duration-300">
+                  Consultar Cobertura
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── PLANES (toggle) ── */}
       <section id="planes" className="pt-20 pb-0 bg-[#060d1f]">
