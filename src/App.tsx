@@ -908,7 +908,7 @@ const XMAS_FIBERS: XmasFiber[] = [
 const ChristmasFibers = () => (
   <svg
     viewBox="0 0 400 400"
-    className="xmas-fibers absolute left-0 bottom-0 w-36 h-36 md:w-[30%] md:h-auto md:max-w-[440px] md:aspect-square pointer-events-none"
+    className="xmas-fibers absolute left-0 bottom-0 w-24 h-24 md:w-[30%] md:h-auto md:max-w-[440px] md:aspect-square pointer-events-none"
     style={{ overflow: 'visible' }}
     aria-hidden="true"
   >
@@ -941,10 +941,10 @@ const ChristmasFibers = () => (
         50% { opacity: 1; transform: scale(1); }
       }
       @media (max-width: 767px) {
-        .xmas-fibers .strand { stroke-width: 2.4; }
-        .xmas-fibers .pulse { stroke-width: 4; }
-        .xmas-fibers circle:not(.tip-glow) { r: 3.5px; }
-        .xmas-fibers .tip-glow { r: 11px; }
+        .xmas-fibers .strand { stroke-width: 3.4; }
+        .xmas-fibers .pulse { stroke-width: 5.5; }
+        .xmas-fibers circle:not(.tip-glow) { r: 5px; }
+        .xmas-fibers .tip-glow { r: 14px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .xmas-fibers .pulse { animation: none; opacity: 0; }
@@ -996,12 +996,19 @@ const XMAS_LINKS: { d: string; color: string; delay?: number }[] = [
   { d: 'M-265,184 C-130,166 15,149 70,141', color: '#2f7bff' },
   { d: 'M-265,188 C-120,174 30,147 80,139', color: '#5fd0ff', delay: 6.4 },
 ];
+const XMAS_LINKS_MOBILE: typeof XMAS_LINKS = [
+  { d: 'M-28,188 C-20,165 10,150 40,142.5', color: '#3b82f6', delay: 0.8 },
+  { d: 'M-28,188 C-14,168 20,152 50,143', color: '#5fd0ff' },
+  { d: 'M-28,188 C-8,172 30,153 60,142.5', color: '#7dd3fc', delay: 4 },
+  { d: 'M-28,188 C-2,176 40,154 70,141', color: '#2f7bff' },
+  { d: 'M-28,188 C6,180 50,155 80,139', color: '#5fd0ff', delay: 6.4 },
+];
 const XMAS_SPARKS = [
   [50, 20], [44, 30], [57, 34], [40, 44], [61, 48], [35, 56], [52, 58], [67, 62],
   [29, 68], [46, 72], [72, 74], [22, 82], [58, 84], [80, 86], [38, 90], [14, 91],
 ];
 
-const ChristmasTree = ({ className = '', style }: { className?: string; style?: React.CSSProperties }) => (
+const ChristmasTree = ({ className = '', style, links = XMAS_LINKS }: { className?: string; style?: React.CSSProperties; links?: typeof XMAS_LINKS }) => (
   <div className={`xmas-tree relative ${className}`} style={{ aspectRatio: '2 / 3', ...style }}>
     <div
       className="halo absolute"
@@ -1012,7 +1019,7 @@ const ChristmasTree = ({ className = '', style }: { className?: string; style?: 
       className="xmas-fibers absolute top-0 h-full"
       style={{ left: '-250%', width: '300%', overflow: 'visible' }}
     >
-      {XMAS_LINKS.map((f, i) => (
+      {links.map((f, i) => (
         <g key={i}>
           <path className="strand" d={f.d} fill="none" stroke={f.color} strokeOpacity="0.65" strokeLinecap="round" style={{ strokeWidth: 0.32 }} />
           {f.delay !== undefined && (
@@ -1077,7 +1084,7 @@ const ChristmasHeroSection = () => (
       <ChristmasTree style={{ width: 'min(100%, calc((100vh - 7rem) * 2 / 3))' }} />
     </div>
 
-    <div className="relative z-10 md:absolute md:inset-0 flex flex-col items-center md:justify-center pt-28 pb-12 md:py-0">
+    <div className="relative z-10 md:absolute md:inset-0 flex flex-col items-center md:justify-center pt-28 pb-24 md:py-0">
       <div className="container mx-auto px-6 text-center">
         <p className="mb-3" style={{
           fontFamily: "Georgia, 'Times New Roman', serif",
@@ -1115,7 +1122,7 @@ const ChristmasHeroSection = () => (
 
       {/* Árbol — celular: debajo de los botones */}
       <div className="md:hidden mt-10 flex justify-center px-8 w-full" aria-hidden="true">
-        <ChristmasTree className="w-64 max-w-full" />
+        <ChristmasTree className="w-64 max-w-full" links={XMAS_LINKS_MOBILE} />
       </div>
     </div>
   </section>
