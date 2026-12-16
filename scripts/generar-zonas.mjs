@@ -1,22 +1,26 @@
 #!/usr/bin/env node
 /**
- * Genera las páginas estáticas por localidad de newfix.net.
+ * Genera las páginas de cobertura de newfix.net.
+ *
+ * - /cobertura/: todas las localidades en una sola página (una sección por localidad, id="<slug>").
+ * - /internet-almirante-brown/ y /internet-berazategui/: páginas propias de las zonas grandes, con texto
+ *   100 % propio (src/data/zonas.json > paginas). /internet-florencio-varela/ se edita a mano.
+ * No se generan páginas por cada localidad chica: serían casi idénticas entre sí (contenido duplicado).
  *
  * Lee:
- *   - src/data/zonas.json          (localidades, barrios, vecinas, textos propios)
+ *   - src/data/zonas.json          (localidades, barrios y texto propio de cada una)
  *   - public/data/newfix-plans.js  (planes, precios y contacto: fuente única)
  *
  * Escribe:
- *   - public/internet-<slug>/index.html           (hogar)
- *   - public/internet-dedicado-<slug>/index.html  (dedicado / empresas)
- *   - public/cobertura/index.html                 (índice de localidades)
+ *   - public/cobertura/index.html
+ *   - public/internet-almirante-brown/index.html y public/internet-berazategui/index.html
  *   - public/sitemap.xml
  *   - public/llms.txt
- *   - el bloque <!-- footer-nav --> y <!-- zonas-links --> de las landings existentes
+ *   - los bloques <!-- footer-nav --> y <!-- zonas-links --> de las landings existentes
  *
  * Uso: npm run generar:zonas   (o: node scripts/generar-zonas.mjs)
  * Si cambian precios en newfix-plans.js, volver a correrlo para actualizar el HTML estático
- * (las páginas igual vuelven a dibujar los planes con JS al cargar).
+ * (la página igual vuelve a dibujar los planes con JS al cargar).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,7 +34,7 @@ const WA = '5491123241875';
 const ORG_ID = `${SITE}/#organization`;
 
 // ── Datos ────────────────────────────────────────────────────────────
-const { zonas } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/zonas.json'), 'utf8'));
+const { zonas, paginas } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/zonas.json'), 'utf8'));
 const bySlug = Object.fromEntries(zonas.map((z) => [z.slug, z]));
 
 const plansSrc = fs.readFileSync(path.join(PUB, 'data/newfix-plans.js'), 'utf8');
@@ -52,9 +56,6 @@ const CHEVRON = '<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke
 // ── Helpers ──────────────────────────────────────────────────────────
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const waUrl = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-const hogarPath = (z) => z.hogarPath || `/internet-${z.slug}/`;
-const dedicadoPath = (z) => z.dedicadoPath || `/internet-dedicado-${z.slug}/`;
-const lugar = (z) => (z.esPartido || z.partido === z.nombre ? `partido de ${z.partido}` : `${z.nombre}, partido de ${z.partido}`);
 const listaY = (arr) => (arr.length <= 1 ? arr.join('') : `${arr.slice(0, -1).join(', ')} y ${arr[arr.length - 1]}`);
 const velocidades = listaY(HOGAR.map((p) => p.speed.replace(' Mbps', ''))) + ' Mbps';
 const ldJson = (obj) => `  <script type="application/ld+json">\n${JSON.stringify(obj, null, 2).replace(/^/gm, '  ')}\n  </script>`;
@@ -70,10 +71,9 @@ const HOURS = [
   { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00' },
   { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '13:00' },
 ];
-const placeOf = (z) =>
-  z.esPartido
-    ? { '@type': 'AdministrativeArea', name: `${z.nombre}, Buenos Aires, Argentina` }
-    : { '@type': 'Place', name: `${z.nombre}, ${z.partido}, Buenos Aires, Argentina` };
+// Don Orione: partido no confirmado, se lista como localidad sin partido.
+const placeOf = (z) => ({ '@type': 'Place', name: `${z.nombre}, ${z.partido ? z.partido + ', ' : ''}Buenos Aires, Argentina` });
+const PARTIDOS = ['Florencio Varela', 'Almirante Brown', 'Berazategui'].map((g) => ({ '@type': 'AdministrativeArea', name: `${g}, Buenos Aires, Argentina` }));
 
 function orgNode(areaServed, description) {
   return {
@@ -137,6 +137,7 @@ ${ldJson({ '@context': 'https://schema.org', '@graph': jsonld })}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/data/newfix-landing.css" />
+  <noscript><style>.fade-up{opacity:1!important;transform:none!important}.faq-answer{max-height:none!important}</style></noscript>
 </head>
 
 <body>
@@ -297,79 +298,98 @@ function plansStatic(prefix) {
   return html + '\n    </div>';
 }
 
-function zoneLinks(slugs, kind) {
-  return slugs
-    .map((s) => bySlug[s])
-    .filter(Boolean)
-    .map((v) => `<a href="${kind === 'dedicado' ? dedicadoPath(v) : hogarPath(v)}">${kind === 'dedicado' ? 'Empresas en ' : 'Internet en '}${esc(v.nombre)}</a>`)
-    .join('\n        ');
+
+// ── Página /cobertura/ ───────────────────────────────────────────────
+const waZona = (z) => waUrl(`Hola! Quiero consultar cobertura de fibra en ${z.nombre}`);
+const pinSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+function zonaSection(z, i) {
+  const barrios = z.barrios.length
+    ? `
+      <div class="coverage-card" style="margin:18px 0 6px;">
+        <div class="coverage-title">${pinSvg}Zonas de referencia</div>
+        <ul class="coverage-list">${z.barrios.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+      </div>`
+    : '';
+  const fv =
+    z.slug === 'florencio-varela'
+      ? `
+      <div class="zone-links" style="justify-content:flex-start;margin-top:14px;">
+        <a href="/internet-florencio-varela/">Internet en Florencio Varela →</a>
+        <a href="/internet-tv-florencio-varela/">Internet + TV →</a>
+        <a href="/internet-empresas-florencio-varela/">Internet para empresas →</a>
+      </div>`
+    : '';
+  const propia =
+    z.pagina && z.slug !== 'florencio-varela'
+      ? `
+      <p style="margin-top:14px;"><a href="${z.pagina}" class="accent-link">Ver la página de internet en ${z.slug === 'el-pato' ? 'Berazategui (El Pato)' : esc(z.nombre)} →</a></p>`
+      : '';
+  return `
+<section class="${i % 2 ? 'section-navy' : 'section-dark'}" id="${z.slug}">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="chip">✦ ${esc(z.etiqueta || z.nombreLargo || z.nombre)}</span>
+      <h2>Internet por fibra óptica en ${esc(z.nombre)}</h2>
+    </div>
+    <div class="prose fade-up">
+      <p>${esc(z.texto)}</p>${barrios}${fv}${propia}
+      <p style="margin-top:20px;"><a href="${waZona(z)}" target="_blank" rel="noopener noreferrer" class="btn-wa" style="white-space:normal;text-align:center;max-width:100%;" data-event="click_whatsapp_internet">${waSvg()}Consultar cobertura en ${esc(z.nombre)}</a></p>
+    </div>
+  </div>
+</section>`;
 }
 
-const todoComments = (z) => (z.todo || []).map((t) => `<!-- TODO Fede: ${t} -->`).join('\n');
 
-// ── Página hogar ─────────────────────────────────────────────────────
-function pageHogar(z) {
-  const url = SITE + hogarPath(z);
-  const title = `Internet por Fibra Óptica en ${z.nombre} | Newfix`;
-  const barriosTxt = z.barrios.length && !(z.barrios.length === 1 && z.barrios[0] === z.nombre) ? ` (${listaY(z.barrios)})` : '';
-  const description = `Internet por fibra óptica en ${z.nombre}${barriosTxt}, ${z.esPartido ? 'zona sur del GBA' : `partido de ${z.partido}`}. Planes simétricos de ${velocidades}, sin límite de datos e instalación gratuita.`;
-  const waMsg = `Hola Newfix 👋 Quiero consultar cobertura de fibra óptica en ${z.nombre}. Mi dirección es: `;
-  const prefix = `Hola Newfix 👋 Quiero consultar cobertura en ${z.nombre} para el plan de internet `;
-  const faq = [
-    ...z.faq,
-    {
-      q: `¿Cómo sé si hay cobertura de Newfix en mi casa de ${z.nombre}?`,
-      a: `Mandanos tu dirección de ${z.nombre} por WhatsApp al ${CONTACT.phone} y verificamos la disponibilidad. La consulta es sin cargo y sin compromiso.`,
-    },
-    {
-      q: `¿Cuánto cuesta internet por fibra óptica en ${z.nombre}?`,
-      a: `Los planes de solo internet son: ${HOGAR.map((p) => `${p.speed} a ${p.price} por mes`).join(', ')} (precios con IVA incluido). Todos son simétricos y sin límite de datos.`,
-    },
-    { q: '¿La instalación tiene costo?', a: 'No. La instalación es gratuita y el router WiFi se entrega en comodato por prestación de servicio.' },
-  ];
+// ── Páginas propias de zonas grandes ─────────────────────────────────
+function pageZona(key) {
+  const c = paginas[key];
+  const url = SITE + c.path;
+  const precios = `Los planes de solo internet son: ${HOGAR.map((p) => `${p.speed} a ${p.price} por mes`).join(', ')} (precios con IVA incluido). Todos son simétricos y sin límite de datos.`;
+  const faq = c.faq.map(({ q, a }) => ({ q, a: a === '__PRECIOS__' ? precios : a }));
   const crumbs = [
     ['Inicio', '/'],
     ['Cobertura', '/cobertura/'],
-    [z.nombre, hogarPath(z)],
+    [c.nombre, c.path],
   ];
+  const area = [
+    { '@type': 'AdministrativeArea', name: `${c.partido}, Buenos Aires, Argentina` },
+    ...c.barrios.map((b) => ({ '@type': 'Place', name: `${b}, ${c.partido}, Buenos Aires, Argentina` })),
+  ];
+  const description = `Fibra óptica FTTH de Newfix en ${c.nombre}: ${listaY(c.barrios)}. Planes simétricos de ${velocidades}, sin límite de datos e instalación gratuita.`;
+  const waMsg = `Hola! Quiero consultar cobertura de fibra en ${c.nombre}`;
+  const prefix = `Hola Newfix 👋 Quiero consultar cobertura en ${c.nombre} para el plan de internet `;
   const jsonld = [
-    orgNode(placeOf(z), `Proveedor local de internet por fibra óptica FTTH con servicio en ${lugar(z)}.`),
-    {
-      '@type': 'Service',
-      '@id': `${url}#servicio`,
-      serviceType: 'Internet por fibra óptica',
-      name: `Internet por fibra óptica en ${z.nombre}`,
-      url,
-      provider: { '@id': ORG_ID },
-      areaServed: placeOf(z),
-    },
+    orgNode(area, `Proveedor local de internet por fibra óptica FTTH con servicio en ${c.nombre}.`),
+    { '@type': 'Service', '@id': `${url}#servicio`, serviceType: 'Internet por fibra óptica', name: `Internet por fibra óptica en ${c.nombre}`, url, provider: { '@id': ORG_ID }, areaServed: area },
     faqNode(faq),
     breadcrumbNode(crumbs.map(([n, h]) => [n, SITE + h])),
   ];
-  const barriosBlock = z.barrios.length
-    ? `
-    <div class="coverage-grid fade-up" style="margin-bottom:28px;">
-      <div class="coverage-card">
-        <div class="coverage-title"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(z.nombre)}: zonas de referencia</div>
-        <ul class="coverage-list">${z.barrios.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-      </div>
-    </div>`
-    : '';
-  const extraBerazategui =
-    z.slug === 'berazategui'
-      ? `\n      <p>¿Estás en El Pato? Mirá la página de <a href="${hogarPath(bySlug['el-pato'])}">internet por fibra óptica en El Pato</a>, con los planes y preguntas de esa localidad.</p>`
-      : '';
-
+  const secciones = c.secciones
+    .map(
+      (sec, i) => `
+<section class="${i % 2 ? 'section-navy' : 'section-dark'}" id="${sec.id}">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="chip">✦ ${esc(sec.chip)}</span>
+      <h2>${esc(sec.h2)}</h2>
+    </div>
+    <div class="prose fade-up">
+${sec.parrafos.map((t) => `      <p>${t.includes('<a ') ? t : esc(t)}</p>`).join('\n')}
+    </div>
+  </div>
+</section>`,
+    )
+    .join('\n');
   return (
     head({
-      title,
+      title: c.title,
       description,
       canonical: url,
-      ogDescription: `Fibra óptica FTTH en ${z.nombre}: planes simétricos desde ${HOGAR[0].speed}, sin límite de datos e instalación gratuita.`,
+      ogDescription: `Fibra óptica FTTH en ${c.nombre}: planes simétricos desde ${HOGAR[0].speed}, sin límite de datos e instalación gratuita.`,
       jsonld,
     }) +
-    `${todoComments(z)}` +
-    navbar('wa-cobertura', 'click_whatsapp_internet', 'Consultar cobertura') +
+    navbar('wa-cobertura', 'click_whatsapp_internet', 'WhatsApp').replace('<a href="/cobertura/" class="navbar-back">← Ver todas las zonas</a>', '<a href="/cobertura/" class="navbar-back">← Ver todas las zonas</a>') +
     `
 <!-- HERO -->
 <section class="hero section-deep" id="inicio">
@@ -377,15 +397,15 @@ function pageHogar(z) {
   <div class="container hero-content">
     ${breadcrumbHtml(crumbs)}
     <div class="fade-up">
-      <span class="chip">✦ ${esc(z.nombre)} · Fibra Óptica FTTH</span>
+      <span class="chip">✦ ${esc(c.chip)}</span>
     </div>
     <h1 class="fade-up">
-      Internet por fibra óptica<br>
-      <span class="accent">en ${esc(z.nombre)}</span>
+      ${esc(c.h1a)}<br>
+      <span class="accent">${esc(c.h1b)}</span>
     </h1>
-    <p class="hero-sub fade-up">Fibra hasta tu casa en ${esc(lugar(z))}. Simétrica, sin límite de datos y con soporte técnico de la zona.</p>
+    <p class="hero-sub fade-up">${esc(c.sub)}</p>
     <div class="hero-ctas fade-up">
-      <a href="#wa-cobertura" class="btn-wa" data-event="click_whatsapp_internet">
+      <a href="${waUrl(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn-wa" data-event="click_whatsapp_internet">
         ${waSvg()}
         Consultar cobertura
       </a>
@@ -393,111 +413,47 @@ function pageHogar(z) {
     </div>
   </div>
 </section>
+${secciones}
 
-<!-- SOBRE LA ZONA -->
-<section class="section-dark" id="zona">
+<!-- BARRIOS -->
+<section class="section-navy" id="barrios">
   <div class="container">
-    <div class="section-header fade-up">
-      <span class="chip">✦ Internet en ${esc(z.nombre)}</span>
-      <h2>Fibra óptica hasta tu casa en ${esc(z.nombre)}</h2>
-    </div>
-    <div class="prose fade-up">
-${[...z.intro, ...z.hogar].map((p) => `      <p>${esc(p)}</p>`).join('\n')}${extraBerazategui}
+    <div class="coverage-grid fade-up">
+      <div class="coverage-card">
+        <div class="coverage-title">${pinSvg}${esc(c.barriosTitulo)}</div>
+        <ul class="coverage-list">${c.barrios.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- PLANES -->
-<section class="section-navy" id="planes">
+<section class="section-dark" id="planes">
   <div class="container">
     <div class="section-header fade-up">
       <span class="chip">✦ Planes para hogar</span>
-      <h2>Planes de fibra óptica en ${esc(z.nombre)}</h2>
-      <p>Velocidad simétrica, sin límite de datos e instalación gratuita.</p>
+      <h2>${esc(c.planesTitulo)}</h2>
     </div>
     <div id="planes-hogar">
     ${plansStatic(prefix)}
     </div>
-    <p class="plans-note">Precios en pesos argentinos con IVA 21% incluido. Todos los planes son simétricos y sin límite de datos. ¿Querés TV? Mirá los <a href="/planes/" class="accent-link">planes con GigaredPlay y DGO</a>.</p>
-  </div>
-</section>
-
-<!-- COBERTURA -->
-<section class="section-dark" id="cobertura">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="chip">✦ Zona de cobertura</span>
-      <h2>Cobertura en ${esc(z.nombre)} y alrededores</h2>
-      <p>La disponibilidad se confirma por dirección exacta. Si tu calle no figura, consultanos igual: la red sigue creciendo.</p>
-    </div>${barriosBlock}
-    <div class="fade-up" style="text-align:center;">
-      <p style="color:var(--text-muted);font-size:15px;">Zonas cercanas con servicio Newfix:</p>
-      <div class="zone-links">
-        ${zoneLinks(z.vecinas, 'hogar')}
-        <a href="/cobertura/">Ver todas las zonas →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WA COBERTURA -->
-<section class="section-navy" id="wa-cobertura">
-  <div class="container">
-    <div class="wa-section fade-up">
-      <h2>¿Newfix llega a tu casa en ${esc(z.nombre)}?</h2>
-      <p>Mandanos tu dirección por WhatsApp y verificamos disponibilidad en tu cuadra.</p>
-      <a href="${waUrl(waMsg)}"
-         target="_blank" rel="noopener noreferrer"
-         class="btn-wa btn-wa-lg" data-event="click_whatsapp_internet">
-        ${waSvg()}
-        Consultar cobertura por WhatsApp
-      </a>
-      <div class="wa-contact-info">
-        <p style="margin-top:6px;font-size:0.85rem;color:rgba(241,245,249,.45);">WhatsApp: Lun–Vie 9 a 17 hs · Sáb 9 a 13 hs · Oficina: ${esc(CONTACT.address)}</p>
-      </div>
-    </div>
+    <p class="plans-note">Precios en pesos argentinos con IVA 21% incluido. ¿Querés TV? Mirá los <a href="/planes/" class="accent-link">planes con GigaredPlay y DGO</a>.</p>
   </div>
 </section>
 ` +
-    faqHtml(faq, `Preguntas sobre internet en ${z.nombre}`) +
+    faqHtml(faq, `Preguntas sobre internet en ${c.nombre}`, 'section-navy') +
     `
-<!-- OTRAS PÁGINAS -->
-<section class="section-navy" id="otros">
+<!-- WA COBERTURA -->
+<section class="section-dark" id="wa-cobertura">
   <div class="container">
-    <div class="section-header fade-up" style="margin-bottom:32px;">
-      <span class="chip">✦ También de Newfix</span>
-      <h2 style="font-size:clamp(20px,3vw,28px);">Más servicios en ${esc(z.nombre)}</h2>
-    </div>
-    <div class="xlinks fade-up">
-      <a href="${dedicadoPath(z)}" class="xlink-card">
-        <div class="xlink-emoji">🏢</div>
-        <div class="xlink-title">Internet dedicado para empresas</div>
-        <div class="xlink-desc">Fibra simétrica, IP pública y soporte prioritario para comercios y empresas de ${esc(z.nombre)}.</div>
-        <div class="xlink-arrow">Pedir cotización →</div>
-      </a>
-      <a href="/internet-tv-florencio-varela/" class="xlink-card">
-        <div class="xlink-emoji">📺</div>
-        <div class="xlink-title">Internet + TV</div>
-        <div class="xlink-desc">Fibra óptica + GigaredPlay. Más de 80 canales en vivo, sin antena ni decodificador.</div>
-        <div class="xlink-arrow">Ver planes →</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- CTA FINAL -->
-<section class="section-deep" id="cta-final">
-  <div class="container">
-    <div class="cta-final fade-up">
-      <span class="chip">✦ Estamos cerca</span>
-      <h2>Fibra Newfix en ${esc(z.nombre)}</h2>
-      <p>Consultanos por WhatsApp y verificamos cobertura en tu domicilio.</p>
-      <a href="${waUrl(waMsg)}"
-         target="_blank" rel="noopener noreferrer"
-         class="btn-wa btn-wa-lg" data-event="click_whatsapp_internet">
+    <div class="wa-section fade-up">
+      <h2>¿Newfix llega a tu dirección en ${esc(c.nombre)}?</h2>
+      <p>Mandanos calle y altura por WhatsApp y te respondemos.</p>
+      <a href="${waUrl(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn-wa btn-wa-lg" data-event="click_whatsapp_internet">
         ${waSvg()}
-        Consultar cobertura
+        Consultar cobertura por WhatsApp
       </a>
+      <p style="margin-top:14px;font-size:0.85rem;color:rgba(241,245,249,.45);">Más zonas: <a href="/cobertura/" class="accent-link">todas las localidades</a> · <a href="/internet-florencio-varela/" class="accent-link">Florencio Varela</a> · <a href="/internet-empresas-florencio-varela/" class="accent-link">empresas</a></p>
     </div>
   </div>
 </section>
@@ -507,292 +463,60 @@ ${[...z.intro, ...z.hogar].map((p) => `      <p>${esc(p)}</p>`).join('\n')}${ext
   );
 }
 
-// ── Página dedicado / empresas ───────────────────────────────────────
-function pageDedicado(z) {
-  const url = SITE + dedicadoPath(z);
-  const title = `Internet Dedicado y Enlaces para Empresas en ${z.nombre} | Newfix`;
-  const description = `Internet dedicado para empresas en ${z.nombre}: fibra óptica simétrica, IP pública, enlaces dedicados y soporte prioritario para comercios, PyMEs e ISPs. Pedí tu cotización.`;
-  const cotizacion = `Hola Newfix 👋 Quiero pedir una cotización de internet dedicado para mi empresa en ${z.nombre}. Dirección y tipo de uso: `;
-  const msgPyme = `Hola Newfix 👋 Quiero consultar internet para mi comercio o PyME en ${z.nombre}.`;
-  const msgIsp = `Hola Newfix 👋 Quiero consultar soluciones para ISP o enlace dedicado en ${z.nombre}.`;
-  const faq = [
-    {
-      q: `¿Newfix ofrece internet dedicado para empresas en ${z.nombre}?`,
-      a: `Sí. En ${z.nombre} ofrecemos planes corporativos por fibra óptica con IP pública, soporte prioritario y atención personalizada para comercios, PyMEs, empresas e ISPs. La factibilidad se confirma por dirección.`,
-    },
-    {
-      q: '¿Los planes empresariales incluyen IP pública?',
-      a: 'Sí. Los planes corporativos de Newfix incluyen IP pública, útil para acceso remoto a sistemas, videovigilancia y servidores. Consultanos para analizar los detalles técnicos según tu necesidad.',
-    },
-    {
-      q: `¿Hay enlaces dedicados para ISPs en ${z.nombre}?`,
-      a: 'Newfix ofrece soluciones inalámbricas y enlaces dedicados para ISPs y proveedores que operan en la zona sur del Gran Buenos Aires. Escribinos con la ubicación y analizamos tu caso.',
-    },
-    {
-      q: `¿Cómo pido una cotización para mi empresa en ${z.nombre}?`,
-      a: `Escribinos por WhatsApp al ${CONTACT.phone} o a ${CONTACT.email} con la dirección en ${z.nombre} y el tipo de uso. Analizamos tu caso y te presentamos las opciones disponibles.`,
-    },
-  ];
+function pageCobertura() {
+  const url = `${SITE}/cobertura/`;
   const crumbs = [
     ['Inicio', '/'],
     ['Cobertura', '/cobertura/'],
-    [`Empresas en ${z.nombre}`, dedicadoPath(z)],
+  ];
+  const nombres = zonas.map((z) => z.nombre);
+  const faq = [
+    {
+      q: '¿Newfix llega a Florencio Varela?',
+      a: `Sí. Newfix es de Florencio Varela y tiene su oficina en ${CONTACT.address.split(',')[0]}. Los barrios de referencia con red son ${listaY(bySlug['florencio-varela'].barrios)}; la cobertura final se confirma por dirección.`,
+    },
+    {
+      q: '¿Newfix llega a La Capilla, Ingeniero Allan, Bosques o Zeballos?',
+      a: 'Son localidades de nuestra zona de cobertura, y también Villa Vatteone, Santa Rosa, Gobernador Costa y Villa Brown. Como la red se extiende por tramos, escribinos con tu dirección exacta y te confirmamos si llega a tu casa o comercio.',
+    },
+    {
+      q: '¿Newfix llega a Almirante Brown?',
+      a: `Sí, a los barrios ${listaY(bySlug['almirante-brown'].barrios)}. Si tu barrio es otro, consultanos igual con tu dirección.`,
+    },
+    { q: '¿Newfix llega a Berazategui?', a: 'Hoy, a la zona de El Pato. Para otros sectores de Berazategui, consultá tu dirección por WhatsApp y te respondemos.' },
+    { q: '¿Newfix llega a Don Orione?', a: 'Sí, Don Orione figura entre las localidades con red. Mandanos tu dirección completa por WhatsApp para confirmar que llega a tu domicilio.' },
+    {
+      q: '¿Cómo sé si hay cobertura en mi dirección?',
+      a: `Escribinos por WhatsApp al ${CONTACT.phone} con tu localidad, calle y altura. Verificamos la disponibilidad sin cargo y sin compromiso.`,
+    },
+    {
+      q: '¿Cuánto cuesta el internet por fibra óptica?',
+      a: `Los planes de solo internet son: ${HOGAR.map((p) => `${p.speed} a ${p.price} por mes`).join(', ')} (precios con IVA incluido). Todos son simétricos y sin límite de datos.`,
+    },
+    { q: '¿La instalación tiene costo?', a: 'No. La instalación es gratuita y el router WiFi se entrega en comodato por prestación de servicio.' },
+    {
+      q: '¿Newfix ofrece internet dedicado para empresas en estas zonas?',
+      a: 'Sí, se cotiza en todas las zonas listadas en esta página, según la dirección y el tipo de uso. Mirá la página de internet para empresas o escribinos por WhatsApp.',
+    },
   ];
   const jsonld = [
-    orgNode(placeOf(z), `Proveedor local de internet por fibra óptica, IP pública y enlaces dedicados para empresas en ${lugar(z)}.`),
-    {
-      '@type': 'Service',
-      '@id': `${url}#servicio`,
-      serviceType: 'Internet dedicado',
-      name: `Internet dedicado para empresas en ${z.nombre}`,
-      url,
-      provider: { '@id': ORG_ID },
-      areaServed: placeOf(z),
-      audience: { '@type': 'BusinessAudience', name: 'Empresas, comercios, PyMEs e ISPs' },
-    },
+    orgNode([...PARTIDOS, ...zonas.map(placeOf)], 'Proveedor local de internet por fibra óptica FTTH en Florencio Varela, Almirante Brown y Berazategui.'),
     faqNode(faq),
     breadcrumbNode(crumbs.map(([n, h]) => [n, SITE + h])),
   ];
-  const parrafoZona = `Antes de cotizar verificamos la factibilidad técnica en la dirección exacta de tu empresa en ${z.nombre}.`;
-  const bizCard = (titulo, icono, desc, feats, href, cls, ev, cta, extraCls = '') => `      <div class="biz-card${extraCls}">
-        <div class="biz-card-header">
-          <div class="biz-icon${extraCls ? ' biz-icon-isp' : ''}">${icono}</div>
-          <div class="biz-card-title">${titulo}</div>
-        </div>
-        <p class="biz-card-desc">${desc}</p>
-        <ul class="plan-features biz-features">
-${feats.map((f) => `          <li>${CHECK}${f}</li>`).join('\n')}
-        </ul>
-        <a href="${href}"
-           target="_blank" rel="noopener noreferrer"
-           class="${cls} plan-btn" data-event="${ev}">
-          ${cta}
-        </a>
-      </div>`;
+  const indice = zonas.map((z) => `<a href="#${z.slug}">${esc(z.etiqueta || z.nombre)}</a>`).join('\n        ');
+  const waMsg = 'Hola! Quiero consultar cobertura de fibra en mi dirección: ';
+  const prefix = 'Hola Newfix 👋 Quiero consultar cobertura para el plan de internet ';
 
   return (
     head({
-      title,
-      description,
+      title: 'Cobertura de Fibra Óptica en Florencio Varela, Almirante Brown y Berazategui | Newfix',
+      description: `Zonas de cobertura de Newfix: fibra óptica en Florencio Varela, La Capilla, Ingeniero Allan, Bosques, Zeballos, Almirante Brown, Berazategui y más. Consultá tu dirección por WhatsApp.`,
       canonical: url,
-      ogTitle: `Internet dedicado para empresas en ${z.nombre} | Newfix`,
-      ogDescription: `Fibra óptica corporativa en ${z.nombre}: IP pública, enlaces dedicados y soporte prioritario.`,
+      ogTitle: 'Zonas de cobertura de Newfix | Fibra óptica en Florencio Varela y zona sur',
       jsonld,
     }) +
-    `${todoComments(z)}
-<!-- TODO Fede: el sitio no publica SLA, ancho de banda garantizado ni tiempos de respuesta para empresas. Si existen, sumarlos acá (beneficios y FAQ). -->` +
-    navbar('wa-empresas', 'click_whatsapp_empresas', 'Pedí tu cotización') +
-    `
-<!-- HERO -->
-<section class="hero section-deep" id="inicio">
-  <div class="hero-bg" style="background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(34,211,238,.09) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(99,102,241,.07) 0%,transparent 60%);" aria-hidden="true"></div>
-  <div class="container hero-content">
-    ${breadcrumbHtml(crumbs)}
-    <div class="fade-up">
-      <span class="chip">✦ ${esc(z.nombre)} · Soluciones Corporativas</span>
-    </div>
-    <h1 class="fade-up">
-      Internet dedicado para empresas<br>
-      <span class="accent">en ${esc(z.nombre)}</span>
-    </h1>
-    <p class="hero-sub fade-up">Fibra óptica simétrica, IP pública y soporte prioritario para comercios, PyMEs, empresas e ISPs de ${esc(z.nombre)}.</p>
-    <div class="hero-ctas fade-up">
-      <a href="${waUrl(cotizacion)}" target="_blank" rel="noopener noreferrer" class="btn-wa" data-event="click_whatsapp_empresas">
-        ${waSvg()}
-        Pedí tu cotización
-      </a>
-      <a href="#soluciones" class="btn-secondary">Ver soluciones →</a>
-    </div>
-  </div>
-</section>
-
-<!-- SOBRE LA ZONA -->
-<section class="section-dark" id="zona">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="chip">✦ Conectividad para empresas</span>
-      <h2>Internet empresarial en ${esc(z.nombre)}</h2>
-    </div>
-    <div class="prose fade-up">
-${[z.intro[0], ...z.empresas, parrafoZona].map((p) => `      <p>${esc(p)}</p>`).join('\n')}
-    </div>
-  </div>
-</section>
-
-<!-- SOLUCIONES -->
-<section class="section-navy" id="soluciones">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="chip">✦ Para empresas y comercios</span>
-      <h2>Soluciones para tu empresa en ${esc(z.nombre)}</h2>
-      <p>Conexión estable, simétrica y con soporte técnico local.</p>
-    </div>
-    <div class="biz-grid fade-up">
-${bizCard(
-  'Comercios y PyMEs',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
-  `Fibra óptica para locales, oficinas y pequeñas empresas de ${esc(z.nombre)}. Conexión estable para sistemas de gestión, terminales de pago, videovigilancia y teletrabajo.`,
-  ['Fibra óptica FTTH simétrica', 'IP pública disponible', 'Soporte prioritario', 'Atención personalizada', 'Instalación gratuita'],
-  waUrl(msgPyme),
-  'btn-primary',
-  'click_whatsapp_pyme',
-  'Consultar para mi comercio',
-)}
-${bizCard(
-  'ISPs y proveedores',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-  'Soluciones inalámbricas y enlaces dedicados para ISPs y proveedores que operan en la zona sur del Gran Buenos Aires. Conectividad mayorista con soporte técnico especializado.',
-  ['Soluciones inalámbricas', 'Enlaces dedicados', 'Cobertura zona sur GBA', 'Soporte técnico especializado', 'Atención personalizada'],
-  waUrl(msgIsp),
-  'btn-secondary',
-  'click_whatsapp_isp',
-  'Consultar para ISP',
-  ' biz-card-isp',
-)}
-    </div>
-  </div>
-</section>
-
-<!-- BENEFICIOS -->
-<section class="section-dark" id="beneficios">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="chip">✦ Por qué Newfix para tu empresa</span>
-      <h2>Lo que incluye la conectividad empresarial</h2>
-    </div>
-    <div class="benefits-grid">
-      <div class="card benefit-item fade-up">
-        <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-        <div><div class="benefit-title">Velocidad simétrica</div><div class="benefit-text">Misma velocidad de subida y bajada. Clave para videoconferencias, servidores y backups.</div></div>
-      </div>
-      <div class="card benefit-item fade-up">
-        <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <div><div class="benefit-title">IP pública</div><div class="benefit-text">Acceso remoto a sistemas, cámaras, servidores y servicios que necesitan una IP fija.</div></div>
-      </div>
-      <div class="card benefit-item fade-up">
-        <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-        <div><div class="benefit-title">Soporte prioritario</div><div class="benefit-text">Atención prioritaria para clientes empresariales, con técnicos que conocen la red de la zona.</div></div>
-      </div>
-      <div class="card benefit-item fade-up">
-        <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <div><div class="benefit-title">Sin límite de datos</div><div class="benefit-text">Consumo ilimitado todos los días, sin cargos adicionales por exceso.</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WA CTA -->
-<section class="section-navy" id="wa-empresas">
-  <div class="container">
-    <div class="wa-section fade-up">
-      <h2>Pedí tu cotización en ${esc(z.nombre)}</h2>
-      <p>Escribinos por WhatsApp con la dirección y el tipo de uso. Analizamos tu caso y te presentamos las opciones disponibles.</p>
-      <a href="${waUrl(cotizacion)}"
-         target="_blank" rel="noopener noreferrer"
-         class="btn-wa btn-wa-lg" data-event="click_whatsapp_empresas">
-        ${waSvg()}
-        Pedí tu cotización
-      </a>
-      <div class="wa-contact-info">
-        <p>O escribinos a <a href="mailto:${CONTACT.email}" class="accent-link">${CONTACT.email}</a></p>
-        <p style="margin-top:6px;font-size:0.85rem;color:rgba(241,245,249,.45);">Lun–Vie 9 a 17 hs · Sáb 9 a 13 hs</p>
-      </div>
-    </div>
-  </div>
-</section>
-` +
-    faqHtml(faq, `Preguntas sobre internet para empresas en ${z.nombre}`, 'section-dark') +
-    `
-<!-- OTRAS ZONAS -->
-<section class="section-navy" id="otros">
-  <div class="container">
-    <div class="section-header fade-up" style="margin-bottom:28px;">
-      <span class="chip">✦ Zonas cercanas</span>
-      <h2 style="font-size:clamp(20px,3vw,28px);">Internet para empresas cerca de ${esc(z.nombre)}</h2>
-    </div>
-    <div class="zone-links fade-up" style="margin-bottom:32px;">
-        ${zoneLinks(z.vecinas, 'dedicado')}
-        <a href="/cobertura/">Ver todas las zonas →</a>
-    </div>
-    <div class="xlinks fade-up">
-      <a href="${hogarPath(z)}" class="xlink-card">
-        <div class="xlink-emoji">🏠</div>
-        <div class="xlink-title">Internet para tu casa en ${esc(z.nombre)}</div>
-        <div class="xlink-desc">Planes de fibra óptica simétricos desde ${HOGAR[0].speed}, sin límite de datos e instalación gratuita.</div>
-        <div class="xlink-arrow">Ver planes →</div>
-      </a>
-    </div>
-  </div>
-</section>
-` +
-    footer(cotizacion, 'click_whatsapp_empresas') +
-    scripts()
-  );
-}
-
-// ── Índice /cobertura/ ───────────────────────────────────────────────
-function pageCobertura() {
-  const url = `${SITE}/cobertura/`;
-  const grupos = ['Florencio Varela', 'Almirante Brown', 'Berazategui'];
-  const crumbs = [
-    ['Inicio', '/'],
-    ['Cobertura', '/cobertura/'],
-  ];
-  const cov = DATA.coverage;
-  const jsonld = [
-    orgNode(
-      grupos.map((g) => ({ '@type': 'AdministrativeArea', name: `${g}, Buenos Aires, Argentina` })),
-      'Proveedor local de internet por fibra óptica FTTH en Florencio Varela, Almirante Brown y Berazategui.',
-    ),
-    breadcrumbNode(crumbs.map(([n, h]) => [n, SITE + h])),
-    {
-      '@type': 'ItemList',
-      name: 'Localidades con servicio Newfix',
-      itemListElement: zonas.map((z, i) => ({ '@type': 'ListItem', position: i + 1, name: z.nombre, url: SITE + hogarPath(z) })),
-    },
-  ];
-  const card = (z) => `      <div class="card">
-        <div class="zone-row-title">${esc(z.nombreLargo || z.nombre)}</div>
-        <div class="zone-row-partido">${z.esPartido ? 'Partido' : `Partido de ${esc(z.partido)}`}${z.barrios.length && z.slug !== 'florencio-varela' ? ` · ${esc(listaY(z.barrios))}` : ''}</div>
-        <div class="zone-row-links">
-          <a href="${hogarPath(z)}">Internet por fibra óptica en ${esc(z.nombre)} →</a>
-          <a href="${dedicadoPath(z)}">Internet dedicado para empresas en ${esc(z.nombre)} →</a>
-        </div>
-      </div>`;
-  const secciones = grupos
-    .map((g, gi) => {
-      const zs = zonas.filter((z) => z.partido === g);
-      return `
-<section class="${gi % 2 ? 'section-navy' : 'section-dark'}" id="${g.toLowerCase().replace(/ /g, '-')}">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="chip">✦ Partido de ${esc(g)}</span>
-      <h2>Internet por fibra óptica en ${esc(g)}</h2>
-    </div>
-    <div class="zone-table fade-up">
-${zs.map(card).join('\n')}
-    </div>
-  </div>
-</section>`;
-    })
-    .join('\n');
-  const waMsg = 'Hola Newfix 👋 Quiero consultar cobertura de fibra óptica en mi domicilio. Mi dirección es: ';
-  const covCard = (name, items, color) => `      <div class="coverage-card${color ? ' coverage-' + color : ''}">
-        <div class="coverage-title"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(name)}</div>
-        <ul class="coverage-list">${items.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-      </div>`;
-
-  return (
-    head({
-      title: 'Zonas de Cobertura de Fibra Óptica en Florencio Varela y Zona Sur | Newfix',
-      description:
-        'Zonas de cobertura de Newfix: internet por fibra óptica en Florencio Varela, Almirante Brown y Berazategui. Elegí tu localidad y consultá disponibilidad por WhatsApp.',
-      canonical: url,
-      ogTitle: 'Zonas de cobertura | Newfix',
-      jsonld,
-    }) +
-    `<!-- TODO Fede: confirmar a qué localidad pertenece cada barrio de la lista "Barrios con red" para mostrarlos también en la página de cada localidad. -->` +
-    navbar('wa-cobertura', 'click_whatsapp_internet', 'Consultar cobertura') +
+    navbar('wa-cobertura', 'click_whatsapp_internet', 'WhatsApp').replace('<a href="/cobertura/" class="navbar-back">← Ver todas las zonas</a>', '<a href="/" class="navbar-back">← Volver al sitio</a>') +
     `
 <!-- HERO -->
 <section class="hero section-deep" id="inicio">
@@ -800,45 +524,72 @@ ${zs.map(card).join('\n')}
   <div class="container hero-content">
     ${breadcrumbHtml(crumbs)}
     <div class="fade-up">
-      <span class="chip">✦ Florencio Varela · Almirante Brown · Berazategui</span>
+      <span class="chip">✦ ${zonas.length} localidades · Fibra Óptica FTTH</span>
     </div>
     <h1 class="fade-up">
-      Zonas de cobertura<br>
-      <span class="accent">de Newfix</span>
+      Zonas de cobertura de Newfix: <span class="accent">internet por fibra óptica en Florencio Varela, Almirante Brown y Berazategui</span>
     </h1>
-    <p class="hero-sub fade-up">Internet por fibra óptica FTTH en ${zonas.length} localidades de la zona sur del Gran Buenos Aires. Elegí la tuya para ver planes, preguntas frecuentes y soluciones para empresas.</p>
+    <p class="hero-sub fade-up">Fibra simétrica, sin límite de datos e instalación gratuita. Buscá tu localidad en el índice o mandanos tu dirección y la verificamos.</p>
     <div class="hero-ctas fade-up">
-      <a href="#wa-cobertura" class="btn-wa" data-event="click_whatsapp_internet">
+      <a href="${waUrl(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn-wa" data-event="click_whatsapp_internet">
         ${waSvg()}
         Consultar mi dirección
       </a>
-      <a href="/planes/" class="btn-secondary">Ver planes →</a>
+      <a href="#planes" class="btn-secondary">Ver planes →</a>
     </div>
   </div>
 </section>
-${secciones}
 
-<!-- BARRIOS -->
-<section class="section-dark" id="barrios">
+<!-- INDICE -->
+<section class="section-dark" id="indice" style="padding-bottom:24px;">
   <div class="container">
     <div class="section-header fade-up">
-      <span class="chip">✦ Barrios con red</span>
-      <h2>Barrios con red de fibra Newfix</h2>
-      <p>Estos son los barrios que figuran hoy en nuestra zona de cobertura. La disponibilidad final se confirma por dirección.</p>
+      <h2>Elegí tu localidad</h2>
     </div>
-    <div class="coverage-grid fade-up">
-${covCard('Florencio Varela', cov.florencioVarela, '')}
-${covCard('Almirante Brown', cov.almiranteBrown, 'blue')}
-${covCard('Berazategui', cov.berazategui, 'white')}
+    <nav aria-label="Índice de localidades" class="fade-up">
+      <div class="zone-links">
+        ${indice}
+      </div>
+    </nav>
+  </div>
+</section>
+${zonas.map(zonaSection).join('\n')}
+
+<!-- EMPRESAS -->
+<section class="section-dark" id="empresas">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="chip">✦ Para empresas y comercios</span>
+      <h2>Internet dedicado para empresas en todas las zonas</h2>
+    </div>
+    <div class="prose fade-up">
+      <p>Si tenés un comercio, una PyME o una empresa, la conectividad empresarial (fibra simétrica con IP pública disponible, soporte prioritario y atención personalizada) se cotiza en todas las zonas listadas en esta página. Mandanos la dirección y el tipo de uso y analizamos tu caso.</p>
+      <p style="margin-top:20px;"><a href="/internet-empresas-florencio-varela/" class="btn-secondary">Ver internet para empresas →</a></p>
     </div>
   </div>
 </section>
 
+<!-- PLANES -->
+<section class="section-navy" id="planes">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="chip">✦ Planes para hogar</span>
+      <h2>Planes de fibra óptica Newfix</h2>
+      <p>Velocidad simétrica, sin límite de datos e instalación gratuita en todas las zonas con cobertura.</p>
+    </div>
+    <div id="planes-hogar">
+    ${plansStatic(prefix)}
+    </div>
+  </div>
+</section>
+` +
+    faqHtml(faq, 'Preguntas sobre la cobertura de Newfix') +
+    `
 <!-- WA COBERTURA -->
 <section class="section-navy" id="wa-cobertura">
   <div class="container">
     <div class="wa-section fade-up">
-      <h2>¿No encontrás tu barrio?</h2>
+      <h2>¿No ves tu barrio en la lista?</h2>
       <p>Mandanos tu dirección por WhatsApp y verificamos disponibilidad. La red sigue creciendo.</p>
       <a href="${waUrl(waMsg)}"
          target="_blank" rel="noopener noreferrer"
@@ -851,7 +602,7 @@ ${covCard('Berazategui', cov.berazategui, 'white')}
 </section>
 ` +
     footer(waMsg, 'click_whatsapp_internet') +
-    scripts()
+    scripts({ renderPlans: { prefix } })
   );
 }
 
@@ -859,23 +610,15 @@ ${covCard('Berazategui', cov.berazategui, 'white')}
 function sitemap() {
   const urls = [
     ['/', 'weekly', '1.0'],
+    ['/internet-florencio-varela/', 'monthly', '0.9'],
+    ['/internet-almirante-brown/', 'monthly', '0.8'],
+    ['/internet-berazategui/', 'monthly', '0.8'],
     ['/planes/', 'monthly', '0.9'],
     ['/cobertura/', 'monthly', '0.9'],
     ['/internet-tv-florencio-varela/', 'monthly', '0.8'],
+    ['/internet-empresas-florencio-varela/', 'monthly', '0.7'],
     ['/canales.html', 'monthly', '0.5'],
   ];
-  const seen = new Set(urls.map((u) => u[0]));
-  for (const z of zonas) {
-    for (const [p, prio] of [
-      [hogarPath(z), z.slug === 'florencio-varela' ? '0.9' : '0.8'],
-      [dedicadoPath(z), '0.7'],
-    ]) {
-      if (!seen.has(p)) {
-        seen.add(p);
-        urls.push([p, 'monthly', prio]);
-      }
-    }
-  }
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map(([p, f, pr]) => `  <url>\n    <loc>${SITE}${p}</loc>\n    <changefreq>${f}</changefreq>\n    <priority>${pr}</priority>\n  </url>`).join('\n') +
@@ -897,8 +640,8 @@ function llms() {
 - Florencio Varela (barrios): ${cov.florencioVarela.join(', ')}.
 - Almirante Brown (barrios): ${cov.almiranteBrown.join(', ')}.
 - Berazategui: ${cov.berazategui.join(', ')}.
-- Localidades con página propia: ${zonas.map((z) => z.nombre).join(', ')}.
 - La cobertura se confirma por dirección exacta, por WhatsApp.
+- Todas las localidades están en una sola página, ${SITE}/cobertura/: ${listaY(zonas.map((z) => z.nombre))}.
 
 ## Planes de internet (hogar)
 ${HOGAR.map(plan).join('\n')}
@@ -928,17 +671,11 @@ ${dgo.join('\n')}
 - Planes de internet y TV: ${SITE}/planes/
 - Zonas de cobertura: ${SITE}/cobertura/
 - Internet por fibra óptica en Florencio Varela: ${SITE}/internet-florencio-varela/
+- Internet por fibra óptica en Almirante Brown (Barrio Luján, Santa Inés, La 160): ${SITE}/internet-almirante-brown/
+- Internet por fibra óptica en Berazategui (El Pato): ${SITE}/internet-berazategui/
 - Internet + TV en Florencio Varela: ${SITE}/internet-tv-florencio-varela/
 - Internet para empresas en Florencio Varela: ${SITE}/internet-empresas-florencio-varela/
 - Grilla de canales: ${SITE}/canales.html
-
-## Páginas por localidad
-${zonas
-  .map(
-    (z) =>
-      `- Internet por fibra óptica en ${z.nombre}: ${SITE}${hogarPath(z)}\n- Internet dedicado para empresas en ${z.nombre}: ${SITE}${dedicadoPath(z)}`,
-  )
-  .join('\n')}
 `;
 }
 
@@ -947,9 +684,9 @@ function zonasLinksBlock(kind) {
   const otras = zonas.filter((z) => z.slug !== 'florencio-varela');
   return `<!-- zonas-links:start (generado por scripts/generar-zonas.mjs) -->
     <div class="fade-up" style="text-align:center;margin-top:28px;">
-      <p style="color:var(--text-muted);font-size:15px;">${kind === 'dedicado' ? 'Internet para empresas en otras zonas:' : 'También tenemos páginas para cada localidad:'}</p>
+      <p style="color:var(--text-muted);font-size:15px;">${kind === 'dedicado' ? 'Internet para empresas, con cotización en otras zonas:' : 'También llegamos a otras localidades:'}</p>
       <div class="zone-links">
-        ${zoneLinks(otras.map((z) => z.slug), kind)}
+        ${otras.map((z) => `<a href="${z.slug === 'almirante-brown' || z.slug === 'berazategui' ? z.pagina : '/cobertura/#' + z.slug}">${kind === 'dedicado' ? 'Empresas en ' : 'Internet en '}${esc(z.nombre)}</a>`).join('\n        ')}
         <a href="/cobertura/">Ver todas las zonas →</a>
       </div>
     </div>
@@ -971,11 +708,8 @@ function write(rel, content) {
 }
 
 const written = [];
-for (const z of zonas) {
-  if (!z.hogarPath) written.push(write(`internet-${z.slug}/index.html`, pageHogar(z)));
-  if (!z.dedicadoPath) written.push(write(`internet-dedicado-${z.slug}/index.html`, pageDedicado(z)));
-}
 written.push(write('cobertura/index.html', pageCobertura()));
+for (const k of Object.keys(paginas)) written.push(write(`${paginas[k].path.slice(1)}index.html`, pageZona(k)));
 written.push(write('sitemap.xml', sitemap()));
 written.push(write('llms.txt', llms()));
 

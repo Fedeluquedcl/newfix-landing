@@ -1,286 +1,258 @@
 {
-  "_comentario": "Fuente única de las páginas por localidad. Editar acá y correr `npm run generar:zonas` (scripts/generar-zonas.mjs) para regenerar los HTML de public/, el sitemap y llms.txt. Lista de localidades confirmada por Fede (no agregar otras sin confirmación). Las 'vecinas' son localidades cercanas para enlazar; confirmarlas con Fede.",
+  "_comentario": "Fuente única de /cobertura/. Editar acá y correr `npm run generar:zonas` (scripts/generar-zonas.mjs) para regenerar public/cobertura/index.html, sitemap.xml, llms.txt y los bloques de enlaces del pie. La lista de localidades la confirmó Fede (no agregar otras sin confirmación). `partido: null` = partido no confirmado (no afirmarlo en los textos). `texto` = párrafo propio de cada sección; `barrios` = zonas de referencia, solo si existen. `pagina` = página propia de las zonas grandes (Florencio Varela se edita a mano; Almirante Brown y Berazategui se generan desde `paginas`).",
   "zonas": [
     {
       "slug": "florencio-varela",
       "nombre": "Florencio Varela",
-      "nombreLargo": "Florencio Varela (centro)",
       "partido": "Florencio Varela",
-      "hogarPath": "/internet-florencio-varela/",
-      "dedicadoPath": "/internet-empresas-florencio-varela/",
-      "barrios": ["San Jorge 1 y 2", "Villa Argentina", "La Paloma", "La Esperanza", "Defensa", "Las Casitas 1 y 2", "Santa Rosa", "Barrio Luján", "La Colorada", "Los Pilares", "Alpino"],
-      "vecinas": ["villa-vatteone", "zeballos", "santa-rosa", "gobernador-costa", "villa-brown", "bosques"],
-      "descripcion": "Ciudad cabecera del partido, donde está la oficina de Newfix (C550 N829).",
-      "intro": [],
-      "hogar": [],
-      "empresas": [],
-      "faq": []
+      "barrios": [
+        "San Jorge 1 y 2",
+        "Villa Argentina",
+        "La Paloma",
+        "La Esperanza",
+        "Defensa",
+        "Las Casitas 1 y 2",
+        "Santa Rosa",
+        "Barrio Luján",
+        "La Colorada",
+        "Los Pilares",
+        "Alpino"
+      ],
+      "texto": "Es la ciudad cabecera del partido y el lugar donde está nuestra oficina (C550 N829). Estos son los barrios de referencia con red; antes de agendar la instalación verificamos cada domicilio.",
+      "nombreLargo": "Florencio Varela (centro)",
+      "pagina": "/internet-florencio-varela/"
     },
     {
       "slug": "la-capilla",
       "nombre": "La Capilla",
       "partido": "Florencio Varela",
       "barrios": [],
-      "vecinas": ["ingeniero-allan", "villa-brown", "el-pato"],
-      "descripcion": "Localidad del sur del partido de Florencio Varela.",
-      "intro": [
-        "La Capilla está en el extremo sur del partido de Florencio Varela. Si hoy te conectás con datos móviles o con una antena, una conexión de fibra estable cambia el día a día de toda la casa.",
-        "Newfix brinda internet por fibra óptica FTTH en La Capilla: la fibra llega hasta tu casa, la velocidad es simétrica y no tenés límite de datos. Como la red se extiende por tramos, la disponibilidad se confirma por dirección exacta."
-      ],
-      "hogar": [
-        "Con un plan de fibra en La Capilla podés sumar todos los dispositivos de la familia al WiFi sin pensar en el consumo: clases virtuales, series, videollamadas y descargas al mismo tiempo."
-      ],
-      "empresas": [
-        "En La Capilla hay emprendimientos, comercios y establecimientos que necesitan estar conectados aunque estén lejos del centro. Para esos casos analizamos la factibilidad punto por punto: fibra óptica simétrica con IP pública donde llega la red, o soluciones inalámbricas y enlaces dedicados donde haga falta."
-      ],
-      "faq": [
-        {"q": "¿Hay fibra óptica en La Capilla?", "a": "Newfix brinda servicio de fibra óptica FTTH en La Capilla. Como la red avanza por tramos, para confirmar si llega a tu casa mandanos la dirección exacta por WhatsApp al +54 9 11 2324-1875."}
-      ],
-      "todo": ["Confirmar qué barrios o parajes de La Capilla tienen red hoy.", "Confirmar localidades vecinas para enlazar."]
+      "texto": "Queda en el extremo sur del partido. Si hoy dependés de datos móviles o de una antena, consultanos: revisamos tu dirección y te decimos si la fibra llega a tu cuadra."
     },
     {
       "slug": "ingeniero-allan",
       "nombre": "Ingeniero Allan",
       "partido": "Florencio Varela",
       "barrios": [],
-      "vecinas": ["bosques", "el-pato", "la-capilla", "villa-brown"],
-      "descripcion": "Localidad del este del partido de Florencio Varela, cerca del límite con Berazategui.",
-      "intro": [
-        "Ingeniero Juan Allan es una de las localidades del partido de Florencio Varela, sobre el sector este y cerca del límite con Berazategui. Por eso la cobertura se confirma siempre con la dirección exacta.",
-        "Con Newfix podés tener fibra óptica hasta el hogar en Ingeniero Allan: planes simétricos de 300, 500 y 800 Mbps, router WiFi en comodato e instalación gratuita. Te confirmamos la cobertura con tu dirección."
-      ],
-      "hogar": [
-        "Para quienes trabajan desde casa en Allan, la subida simétrica es lo que más se nota: subir archivos, compartir pantalla o hacer videollamadas largas sin cortes. Y si en tu casa son varios, el plan de 500 Mbps es el más elegido."
-      ],
-      "empresas": [
-        "Para comercios, talleres y PyMEs de Ingeniero Allan ofrecemos conectividad empresarial con fibra simétrica, IP pública y soporte prioritario con técnicos de la zona. Si tu negocio está en un punto donde no llega la fibra, evaluamos una solución inalámbrica o un enlace dedicado."
-      ],
-      "faq": [
-        {"q": "¿Qué velocidad de internet puedo contratar en Ingeniero Allan?", "a": "Los planes de fibra óptica de Newfix son de 300, 500 y 800 Mbps, todos simétricos y sin límite de datos. La disponibilidad se confirma según tu dirección en Ingeniero Allan."}
-      ],
-      "todo": ["Agregar barrios de referencia de Ingeniero Allan con red activa.", "Confirmar localidades vecinas para enlazar."]
+      "texto": "Ingeniero Juan Allan está en el sector este del partido, cerca del límite con Berazategui. Mandanos calle y altura y comprobamos si hay red cerca de tu casa o de tu local."
     },
     {
       "slug": "bosques",
       "nombre": "Bosques",
       "partido": "Florencio Varela",
       "barrios": [],
-      "vecinas": ["zeballos", "ingeniero-allan", "berazategui", "el-pato"],
-      "descripcion": "Localidad del norte del partido de Florencio Varela, en el límite con Berazategui.",
-      "intro": [
-        "Bosques está en el norte del partido de Florencio Varela y comparte límite con Berazategui. Si en tu casa hay varios dispositivos conectados a la vez durante todo el día, la fibra es la base que necesitás.",
-        "Newfix ofrece internet por fibra óptica en Bosques con tecnología FTTH: la fibra llega directamente a tu casa, sin degradación por distancia y con la misma velocidad de bajada que de subida."
-      ],
-      "hogar": [
-        "En Bosques, la fibra simétrica sirve tanto para el que juega online como para el que estudia o trabaja con la nube. Si además querés TV, podés sumar GigaredPlay con más de 80 canales en vivo, sin decodificador ni antena."
-      ],
-      "empresas": [
-        "Los comercios y oficinas de Bosques pueden contratar internet empresarial con fibra óptica simétrica e IP pública, ideal para sistemas de gestión, terminales de pago, cámaras de seguridad con acceso remoto y servidores. Te asignamos atención personalizada y soporte prioritario."
-      ],
-      "faq": [
-        {"q": "¿Puedo tener internet y TV en Bosques?", "a": "Sí. Además de los planes de solo internet, Newfix tiene planes de fibra óptica + GigaredPlay (más de 80 canales en vivo) y planes con DGO. Consultá cobertura en Bosques por WhatsApp."}
-      ],
-      "todo": ["Agregar barrios de referencia de Bosques con red activa.", "Confirmar localidades vecinas para enlazar."]
+      "texto": "Bosques se ubica al norte del partido y comparte límite con Berazategui. Como la red se extiende por tramos, lo mejor es preguntar con la dirección exacta."
     },
     {
       "slug": "zeballos",
       "nombre": "Zeballos",
       "partido": "Florencio Varela",
       "barrios": [],
-      "vecinas": ["florencio-varela", "bosques", "villa-vatteone", "berazategui"],
-      "descripcion": "Localidad del partido de Florencio Varela (Estanislao Zeballos), al norte del centro.",
-      "intro": [
-        "Estanislao Zeballos, o simplemente Zeballos, es una localidad del partido de Florencio Varela ubicada entre el centro y el límite con Berazategui.",
-        "Newfix brinda internet por fibra óptica FTTH en Zeballos, con atención local desde nuestra oficina en Florencio Varela. Los planes son simétricos, sin límite de datos y con instalación gratuita."
-      ],
-      "hogar": [
-        "Si en tu casa de Zeballos se corta el WiFi justo cuando más lo necesitás, la fibra hasta el hogar resuelve el problema de base. Incluimos router Dual Band en los planes de 300 y 500 Mbps, y router WiFi 6 en el de 800 Mbps."
-      ],
-      "empresas": [
-        "En Zeballos acompañamos a comercios de barrio, consultorios y pequeñas empresas con internet por fibra simétrica, IP pública y un interlocutor directo: sin call center ni colas. Si necesitás un enlace dedicado, lo analizamos según tu ubicación."
-      ],
-      "faq": [
-        {"q": "¿Newfix tiene atención cerca de Zeballos?", "a": "Sí. La oficina de Newfix está en C550 N829, Florencio Varela, y atendemos por WhatsApp al +54 9 11 2324-1875 de lunes a viernes de 9 a 17 hs y sábados de 9 a 13 hs."}
-      ],
-      "todo": ["Agregar barrios de referencia de Zeballos con red activa.", "Confirmar localidades vecinas para enlazar."]
+      "texto": "Estanislao Zeballos queda entre el centro y el límite con Berazategui. Escribinos con tu domicilio y te respondemos si ya podés pasarte a fibra."
     },
     {
       "slug": "villa-vatteone",
       "nombre": "Villa Vatteone",
       "partido": "Florencio Varela",
       "barrios": [],
-      "vecinas": ["florencio-varela", "zeballos", "santa-rosa", "don-orione"],
-      "descripcion": "Localidad del partido de Florencio Varela, cercana al centro.",
-      "intro": [
-        "Villa Vatteone es una de las localidades del partido de Florencio Varela, a poca distancia del centro. Hoy las clases, el trabajo remoto, los trámites y el entretenimiento pasan por la misma conexión.",
-        "En Villa Vatteone podés contratar internet por fibra óptica con Newfix. La red es FTTH, la velocidad es simétrica y no hay límite de datos. Para saber si llegamos a tu cuadra, consultanos con tu dirección."
-      ],
-      "hogar": [
-        "Para una familia de Villa Vatteone con varios celulares, una Smart TV y una notebook, el plan de 500 Mbps da margen de sobra. Si querés el máximo, el de 800 Mbps viene con tecnología XGPON y router WiFi 6."
-      ],
-      "empresas": [
-        "Si tenés un comercio o una oficina en Villa Vatteone, te ofrecemos conectividad con fibra óptica simétrica, IP pública para acceso remoto y soporte prioritario. Te armamos la propuesta a medida por WhatsApp."
-      ],
-      "faq": [
-        {"q": "¿Cuánto tarda la instalación en Villa Vatteone?", "a": "Al contratar coordinamos una visita técnica y te avisamos la fecha. La instalación es gratuita. Primero verificamos la cobertura en tu dirección de Villa Vatteone."}
-      ],
-      "todo": ["Agregar barrios de referencia de Villa Vatteone con red activa.", "Confirmar localidades vecinas para enlazar."]
+      "texto": "Está a poca distancia del centro de Florencio Varela, cerca de nuestra base. Pasanos la dirección y, si hay cobertura, coordinamos la visita técnica."
     },
     {
       "slug": "santa-rosa",
       "nombre": "Santa Rosa",
       "partido": "Florencio Varela",
-      "barrios": ["Santa Rosa"],
-      "vecinas": ["florencio-varela", "gobernador-costa", "villa-vatteone", "almirante-brown", "don-orione"],
-      "descripcion": "Localidad del partido de Florencio Varela (Villa Santa Rosa), hacia el límite con Almirante Brown.",
-      "intro": [
-        "Santa Rosa (Villa Santa Rosa) es una localidad del partido de Florencio Varela que figura en nuestra zona de cobertura. Está hacia el oeste del partido, en dirección al límite con Almirante Brown.",
-        "Newfix tiene red de fibra óptica FTTH en Santa Rosa. Ofrecemos planes de internet simétricos de 300, 500 y 800 Mbps, con router WiFi en comodato e instalación sin costo."
-      ],
-      "hogar": [
-        "Si vivís en Santa Rosa y querés dejar atrás los cortes, la fibra óptica hasta tu casa no se ve afectada por interferencias eléctricas ni por la distancia a la central. Además, podés combinar internet con TV en vivo por GigaredPlay o DGO."
-      ],
-      "empresas": [
-        "Para negocios de Santa Rosa ofrecemos internet empresarial por fibra simétrica con IP pública, pensado para cobrar con terminales, usar sistemas en la nube y monitorear cámaras a distancia. El soporte es prioritario y con técnicos que conocen la red de la zona."
-      ],
-      "faq": [
-        {"q": "¿Newfix tiene cobertura en Santa Rosa, Florencio Varela?", "a": "Sí. Santa Rosa forma parte de la zona de cobertura de Newfix. Para confirmar la disponibilidad en tu domicilio exacto, mandanos la dirección por WhatsApp."}
-      ],
-      "todo": ["Agregar barrios o sectores de referencia dentro de Santa Rosa.", "Confirmar localidades vecinas para enlazar."]
+      "barrios": [],
+      "texto": "Villa Santa Rosa está hacia el oeste del partido, rumbo al límite con Almirante Brown, y figura entre las zonas de referencia de nuestra red. Confirmá tu cuadra por WhatsApp."
     },
     {
       "slug": "gobernador-costa",
       "nombre": "Gobernador Costa",
       "partido": "Florencio Varela",
       "barrios": [],
-      "vecinas": ["florencio-varela", "villa-brown", "santa-rosa", "almirante-brown"],
-      "descripcion": "Localidad del partido de Florencio Varela (Gobernador Julio A. Costa).",
-      "intro": [
-        "Gobernador Julio A. Costa es una localidad del partido de Florencio Varela. Muchos vecinos la conocen simplemente como Gobernador Costa.",
-        "Con Newfix podés tener internet por fibra óptica en Gobernador Costa: conexión FTTH simétrica, sin límite de datos y con soporte técnico local por WhatsApp."
-      ],
-      "hogar": [
-        "En Gobernador Costa, la fibra es la opción para quienes necesitan una conexión que aguante todo a la vez: el chico que estudia, la tele con streaming y el que trabaja con videollamadas. Te dejamos el router configurado y funcionando."
-      ],
-      "empresas": [
-        "Para empresas y comercios de Gobernador Costa ofrecemos planes corporativos con fibra óptica simétrica, IP pública, atención personalizada y soporte prioritario. También analizamos enlaces dedicados y soluciones inalámbricas según la ubicación."
-      ],
-      "faq": [
-        {"q": "¿Cómo contrato internet por fibra en Gobernador Costa?", "a": "Escribinos por WhatsApp al +54 9 11 2324-1875 con tu dirección en Gobernador Costa. Verificamos la cobertura, elegís el plan y coordinamos la instalación gratuita."}
-      ],
-      "todo": ["Agregar barrios de referencia de Gobernador Costa con red activa.", "Confirmar localidades vecinas para enlazar."]
+      "texto": "Gobernador Julio A. Costa, para los vecinos simplemente Costa. Si vivís o tenés un comercio por acá, enviá tu dirección y vemos qué disponibilidad hay."
     },
     {
       "slug": "villa-brown",
       "nombre": "Villa Brown",
       "partido": "Florencio Varela",
       "barrios": [],
-      "vecinas": ["florencio-varela", "la-capilla", "ingeniero-allan", "gobernador-costa"],
-      "descripcion": "Localidad del partido de Florencio Varela (no confundir con el partido de Almirante Brown).",
-      "intro": [
-        "Villa Brown es una localidad del partido de Florencio Varela; no hay que confundirla con el partido vecino de Almirante Brown, que también está en nuestra zona.",
-        "En Villa Brown, Newfix brinda internet por fibra óptica FTTH con planes simétricos y sin límite de datos. La instalación es gratuita y la cobertura se confirma por dirección."
-      ],
-      "hogar": [
-        "Si en tu casa de Villa Brown la conexión actual se pone lenta a la noche, la fibra óptica simétrica mantiene la velocidad estable. Elegí entre 300, 500 y 800 Mbps según cuántas personas y dispositivos se conecten."
-      ],
-      "empresas": [
-        "Comercios, depósitos y oficinas de Villa Brown pueden contratar internet empresarial con fibra simétrica e IP pública. Con la IP pública podés acceder a tus cámaras, servidores o sistemas desde afuera del local."
-      ],
-      "faq": [
-        {"q": "¿Villa Brown es parte de Florencio Varela o de Almirante Brown?", "a": "Villa Brown es una localidad del partido de Florencio Varela. Newfix da servicio en las dos zonas: tenemos páginas separadas para Villa Brown y para el partido de Almirante Brown."}
-      ],
-      "todo": ["Agregar barrios de referencia de Villa Brown con red activa.", "Confirmar localidades vecinas para enlazar."]
+      "texto": "Ojo con el nombre: Villa Brown pertenece al partido de Florencio Varela y no al de Almirante Brown. Contanos en qué calle estás para chequear la cobertura."
     },
     {
       "slug": "don-orione",
       "nombre": "Don Orione",
-      "partido": "Almirante Brown",
+      "partido": null,
       "barrios": [],
-      "vecinas": ["almirante-brown", "santa-rosa", "villa-vatteone"],
-      "descripcion": "Barrio del partido de Almirante Brown, cercano al límite con Florencio Varela.",
-      "intro": [
-        "Don Orione es un barrio del partido de Almirante Brown, cerca del límite con Florencio Varela. Tanto para casas de familia como para comercios de cercanía, una buena conexión ya es un servicio básico.",
-        "Newfix ofrece internet por fibra óptica en Don Orione. Trabajamos con tecnología FTTH, velocidad simétrica y sin límite de datos, y te confirmamos la cobertura por WhatsApp con tu dirección."
-      ],
-      "hogar": [
-        "Para las familias de Don Orione, el plan Family de 300 Mbps alcanza para el uso diario de toda la casa. Si hay gamers, teletrabajo o varias pantallas con streaming a la vez, conviene subir a 500 u 800 Mbps."
-      ],
-      "empresas": [
-        "Los comercios de Don Orione necesitan que el posnet, el sistema de facturación y las cámaras funcionen siempre. Ofrecemos internet empresarial por fibra simétrica con IP pública, soporte prioritario y atención directa con nuestro equipo."
-      ],
-      "faq": [
-        {"q": "¿Newfix llega a Don Orione?", "a": "Sí, Newfix brinda servicio de fibra óptica en Don Orione (Almirante Brown). La cobertura depende de la dirección exacta: consultala por WhatsApp al +54 9 11 2324-1875."}
-      ],
-      "todo": ["Agregar sectores de referencia de Don Orione con red activa.", "Confirmar localidades vecinas para enlazar."]
+      "texto": "Don Orione es una de las localidades donde Newfix tiene red de fibra. Para saber si llega a tu casa o negocio, mandanos la dirección completa por WhatsApp."
     },
     {
       "slug": "el-pato",
       "nombre": "El Pato",
       "partido": "Berazategui",
-      "barrios": ["El Pato"],
-      "vecinas": ["berazategui", "ingeniero-allan", "bosques", "la-capilla"],
-      "descripcion": "Localidad del partido de Berazategui, en el límite con Florencio Varela.",
-      "intro": [
-        "El Pato es una localidad del partido de Berazategui que limita con Florencio Varela. Es la zona de Berazategui que hoy figura en el mapa de cobertura de Newfix.",
-        "En El Pato podés contratar internet por fibra óptica FTTH con Newfix: planes simétricos de 300, 500 y 800 Mbps, sin límite de datos, con router WiFi en comodato e instalación gratuita."
-      ],
-      "hogar": [
-        "Si tu casa en El Pato tiene un terreno grande y el WiFi tiene que llegar lejos, empezá por una buena base. Con fibra hasta la casa y un router Dual Band o WiFi 6 según el plan, tenés una base estable para cubrir toda la vivienda."
-      ],
-      "empresas": [
-        "Para emprendimientos, comercios y empresas de El Pato ofrecemos fibra óptica simétrica con IP pública y soporte prioritario. Donde la fibra no llega, evaluamos soluciones inalámbricas y enlaces dedicados para que tu negocio quede conectado."
-      ],
-      "faq": [
-        {"q": "¿Newfix tiene fibra óptica en El Pato, Berazategui?", "a": "Sí. El Pato es la zona de Berazategui donde Newfix tiene red de fibra óptica hoy. Mandanos tu dirección por WhatsApp para confirmar disponibilidad."}
-      ],
-      "todo": ["Agregar sectores o barrios de referencia de El Pato con red activa."]
+      "barrios": [],
+      "texto": "El Pato está sobre el límite con Florencio Varela, del lado de Berazategui. Es la zona de ese partido que hoy figura en nuestro mapa de cobertura.",
+      "etiqueta": "El Pato (Berazategui)",
+      "pagina": "/internet-berazategui/"
     },
     {
       "slug": "almirante-brown",
       "nombre": "Almirante Brown",
       "partido": "Almirante Brown",
-      "esPartido": true,
-      "barrios": ["Barrio Luján", "Santa Inés", "La 160"],
-      "vecinas": ["don-orione", "santa-rosa", "gobernador-costa", "florencio-varela"],
-      "descripcion": "Partido vecino de Florencio Varela; Newfix llega a Barrio Luján, Santa Inés y La 160.",
-      "intro": [
-        "En el partido de Almirante Brown, la red de fibra óptica de Newfix llega a los barrios Barrio Luján, Santa Inés y La 160, además de Don Orione. Son zonas cercanas al límite con Florencio Varela, donde está nuestra base.",
-        "Ofrecemos internet por fibra óptica FTTH en Almirante Brown con planes simétricos de 300, 500 y 800 Mbps, sin límite de datos e instalación gratuita. Si tu barrio no figura en la lista, consultanos igual: la red sigue creciendo."
+      "barrios": [
+        "Barrio Luján",
+        "Santa Inés",
+        "La 160"
       ],
-      "hogar": [
-        "Si vivís en Barrio Luján, Santa Inés o La 160, podés tener la misma fibra que usan nuestros clientes de Florencio Varela, con atención por WhatsApp y técnicos que conocen la zona. También podés sumar TV en vivo con GigaredPlay o DGO."
-      ],
-      "empresas": [
-        "Si tu comercio o tu empresa está en Barrio Luján, Santa Inés, La 160 o Don Orione, podés contratar fibra óptica simétrica con IP pública y soporte prioritario. Para ISPs que trabajan en Almirante Brown y alrededores también tenemos soluciones inalámbricas y enlaces dedicados."
-      ],
-      "faq": [
-        {"q": "¿Newfix llega a Almirante Brown?", "a": "Sí. En Almirante Brown, Newfix tiene red de fibra óptica en Barrio Luján, Santa Inés, La 160 y Don Orione. Para confirmar tu domicilio, escribinos por WhatsApp al +54 9 11 2324-1875."}
-      ],
-      "todo": ["Confirmar si hay otros barrios de Almirante Brown con red además de Barrio Luján, Santa Inés, La 160 y Don Orione."]
+      "texto": "En este partido la red llega a los barrios de abajo, cerca del límite con Florencio Varela. Si tu barrio es otro, igual consultanos: la red sigue creciendo.",
+      "pagina": "/internet-almirante-brown/"
     },
     {
       "slug": "berazategui",
       "nombre": "Berazategui",
       "partido": "Berazategui",
-      "esPartido": true,
-      "barrios": ["El Pato"],
-      "vecinas": ["el-pato", "bosques", "zeballos"],
-      "descripcion": "Partido vecino de Florencio Varela; hoy Newfix llega a la zona de El Pato.",
-      "intro": [
-        "En el partido de Berazategui, la red de fibra óptica de Newfix está hoy en la zona de El Pato, sobre el límite con Florencio Varela. Si vivís o trabajás en El Pato, tenés una página con toda la información de esa localidad.",
-        "Para otras zonas de Berazategui, la cobertura se analiza dirección por dirección. Nuestra red avanza desde Florencio Varela hacia los barrios linderos, así que conviene consultar aunque tu barrio no aparezca en la lista."
-      ],
-      "hogar": [
-        "Si tu domicilio en Berazategui está dentro de la red, accedés a los mismos planes que en el resto de la zona: fibra FTTH simétrica de 300, 500 u 800 Mbps, sin límite de datos, con router WiFi en comodato y opción de sumar TV."
-      ],
-      "empresas": [
-        "En Berazategui, la conectividad empresarial por fibra óptica está disponible hoy en la zona de El Pato. Para empresas ubicadas en otros puntos del partido analizamos la factibilidad caso por caso: según dónde estés, puede convenir una solución inalámbrica o un enlace dedicado."
-      ],
-      "faq": [
-        {"q": "¿Newfix llega a Berazategui?", "a": "Sí, en parte. Dentro del partido de Berazategui, Newfix tiene red de fibra óptica en El Pato. Para otras zonas de Berazategui, consultá tu dirección por WhatsApp al +54 9 11 2324-1875 y te confirmamos la factibilidad."}
-      ],
-      "todo": ["Confirmar si hay otras zonas de Berazategui con red además de El Pato.", "Confirmar la decisión de mantener /internet-berazategui/ con contenido propio y enlace a /internet-el-pato/."]
+      "barrios": [],
+      "texto": "Hoy nuestra cobertura en Berazategui está en El Pato. Para cualquier otro sector del partido no prometemos nada sin revisar antes: consultá tu dirección y te respondemos.",
+      "pagina": "/internet-berazategui/"
     }
-  ]
+  ],
+  "paginas": {
+    "almirante-brown": {
+      "path": "/internet-almirante-brown/",
+      "nombre": "Almirante Brown",
+      "partido": "Almirante Brown",
+      "title": "Internet por Fibra Óptica en Almirante Brown: Barrio Luján, Santa Inés y La 160 | Newfix",
+      "chip": "Almirante Brown · Fibra Óptica FTTH",
+      "h1a": "Internet por fibra óptica",
+      "h1b": "en Almirante Brown",
+      "sub": "Red de fibra en Barrio Luján, Santa Inés y La 160, cerca del límite con Florencio Varela, donde está nuestra base.",
+      "barriosTitulo": "Barrios con red en Almirante Brown",
+      "barrios": [
+        "Barrio Luján",
+        "Santa Inés",
+        "La 160"
+      ],
+      "secciones": [
+        {
+          "id": "partido",
+          "chip": "Newfix en el partido",
+          "h2": "De Florencio Varela a Almirante Brown",
+          "parrafos": [
+            "Newfix es una empresa de Florencio Varela y desde ahí extendió su red de fibra óptica hacia el partido vecino. Hoy esa red está en tres barrios de Almirante Brown: Barrio Luján, Santa Inés y La 160.",
+            "No decimos que llegamos a todo el partido. La fibra se tiende por tramos y cada calle se revisa por separado, así que lo primero es escribirnos con la dirección y, recién después, coordinar cualquier visita."
+          ]
+        },
+        {
+          "id": "uso",
+          "chip": "Qué cambia",
+          "h2": "Cómo se nota la fibra en una casa de Santa Inés o La 160",
+          "parrafos": [
+            "Con fibra hasta el hogar la velocidad de subida es igual a la de bajada. Se nota cuando alguien sube fotos o archivos al mismo tiempo que otro hace una videollamada y un tercero mira una serie, sin que nada se corte.",
+            "Además, los planes no tienen límite de datos: no hay que fijarse en el consumo a fin de mes ni dejar las descargas para la madrugada."
+          ]
+        },
+        {
+          "id": "pasos",
+          "chip": "Instalación",
+          "h2": "Cuatro pasos para tener Newfix en tu domicilio",
+          "parrafos": [
+            "Primero nos mandás por WhatsApp la calle, la altura y el barrio. Con esos datos miramos el mapa de red y te respondemos si hay cobertura.",
+            "Si la hay, acordamos el día de la visita técnica. La instalación no tiene costo y el router WiFi queda en comodato por prestación de servicio. Después elegís el plan y listo."
+          ]
+        }
+      ],
+      "planesTitulo": "Planes de fibra óptica en Almirante Brown",
+      "faq": [
+        {
+          "q": "¿Newfix tiene fibra óptica en Almirante Brown?",
+          "a": "Sí, en Barrio Luján, Santa Inés y La 160. Son los barrios de Almirante Brown que hoy figuran en nuestra zona de cobertura."
+        },
+        {
+          "q": "¿Newfix llega a todo el partido de Almirante Brown?",
+          "a": "No. La red cubre esos tres barrios y se amplía por tramos. Para cualquier otra calle o barrio, la respuesta depende de la dirección exacta."
+        },
+        {
+          "q": "Vivo en otro barrio de Almirante Brown, ¿puedo consultar igual?",
+          "a": "Sí. Escribinos por WhatsApp con tu dirección y verificamos si hay red cerca. La consulta es sin cargo y sin compromiso."
+        },
+        {
+          "q": "¿Cuánto sale el internet de fibra en Almirante Brown?",
+          "a": "__PRECIOS__"
+        },
+        {
+          "q": "¿Dónde está la oficina de Newfix?",
+          "a": "La oficina está en C550 N829, Florencio Varela, cerca del límite con Almirante Brown. La atención de consultas es por WhatsApp, de lunes a viernes de 9 a 17 hs y sábados de 9 a 13 hs."
+        },
+        {
+          "q": "¿Hay internet más TV en Almirante Brown?",
+          "a": "Hay planes con GigaredPlay y DGO. Consultá por WhatsApp si el servicio de TV está disponible en tu domicilio."
+        }
+      ]
+    },
+    "berazategui": {
+      "path": "/internet-berazategui/",
+      "nombre": "Berazategui",
+      "partido": "Berazategui",
+      "title": "Internet por Fibra Óptica en Berazategui: cobertura en El Pato | Newfix",
+      "chip": "Berazategui · El Pato",
+      "h1a": "Internet por fibra óptica",
+      "h1b": "en Berazategui",
+      "sub": "Nuestra red en este partido está hoy en El Pato, sobre el límite con Florencio Varela.",
+      "barriosTitulo": "Zona de Berazategui con red",
+      "barrios": [
+        "El Pato"
+      ],
+      "secciones": [
+        {
+          "id": "el-pato",
+          "chip": "El Pato",
+          "h2": "El Pato, la zona de Berazategui con red Newfix",
+          "parrafos": [
+            "El Pato es una localidad de Berazategui que limita con Florencio Varela. Ahí es donde nuestra red de fibra óptica cruza de un partido al otro, y es la única zona de Berazategui que hoy figura en el mapa de cobertura.",
+            "Si vivís o tenés un comercio en El Pato, la fibra FTTH es una alternativa concreta a los datos móviles o a una antena: llega por cable hasta tu casa."
+          ]
+        },
+        {
+          "id": "resto",
+          "chip": "Otros sectores",
+          "h2": "¿Y el resto del partido?",
+          "parrafos": [
+            "Por ahora no ofrecemos servicio en otros sectores de Berazategui sin revisarlos antes. Si estás cerca de El Pato, escribinos con tu dirección y te decimos con franqueza si la red llega o no.",
+            "Preferimos una respuesta clara antes que una promesa que después no se cumple."
+          ]
+        },
+        {
+          "id": "limite",
+          "chip": "Cerca del límite",
+          "h2": "Si tu casa está sobre el límite entre partidos",
+          "parrafos": [
+            "Para la red lo que cuenta es la calle, no el cartel del partido. Si vivís del lado de Florencio Varela, mirá la página de <a href=\"/internet-florencio-varela/\" class=\"accent-link\">internet en Florencio Varela</a>; y para ver todas las localidades, la de <a href=\"/cobertura/\" class=\"accent-link\">zonas de cobertura</a>.",
+            "En cualquiera de los dos casos el servicio es el mismo: fibra simétrica, sin límite de datos, instalación sin costo y router WiFi en comodato."
+          ]
+        }
+      ],
+      "planesTitulo": "Planes de fibra óptica para El Pato",
+      "faq": [
+        {
+          "q": "¿Newfix tiene internet en Berazategui?",
+          "a": "Sí, en la zona de El Pato, sobre el límite con Florencio Varela. Es la parte de Berazategui que hoy tiene red de Newfix."
+        },
+        {
+          "q": "No vivo en El Pato pero sí en Berazategui, ¿puedo contratar?",
+          "a": "Depende de la dirección. Mandanos calle y altura por WhatsApp y revisamos la red cercana; si no llega, te lo decimos."
+        },
+        {
+          "q": "¿Cuánto cuesta la fibra óptica en El Pato?",
+          "a": "__PRECIOS__"
+        },
+        {
+          "q": "¿Cómo pido la instalación en El Pato?",
+          "a": "Escribinos por WhatsApp con tu dirección. Si hay cobertura coordinamos la visita; la instalación es gratuita y el router queda en comodato."
+        },
+        {
+          "q": "¿Puedo contratar internet dedicado para mi negocio en El Pato?",
+          "a": "Sí, se cotiza según la dirección y el uso. Mirá la página de internet para empresas o consultanos por WhatsApp."
+        }
+      ]
+    }
+  }
 }

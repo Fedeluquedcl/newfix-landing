@@ -6,8 +6,8 @@
 - Florencio Varela (barrios): San Jorge 1 y 2, Villa Argentina, La Paloma, La Esperanza, Defensa, Las Casitas 1 y 2, Santa Rosa, Barrio Luján, La Colorada, Los Pilares, Alpino.
 - Almirante Brown (barrios): Barrio Luján, Santa Inés, La 160.
 - Berazategui: El Pato.
-- Localidades con página propia: Florencio Varela, La Capilla, Ingeniero Allan, Bosques, Zeballos, Villa Vatteone, Santa Rosa, Gobernador Costa, Villa Brown, Don Orione, El Pato, Almirante Brown, Berazategui.
 - La cobertura se confirma por dirección exacta, por WhatsApp.
+- Todas las localidades están en una sola página, https://newfix.net/cobertura/: Florencio Varela, La Capilla, Ingeniero Allan, Bosques, Zeballos, Villa Vatteone, Santa Rosa, Gobernador Costa, Villa Brown, Don Orione, El Pato, Almirante Brown y Berazategui.
 
 ## Planes de internet (hogar)
 - Family: 300 Mbps simétricos, $24.999/mes con IVA ($20.660 sin impuestos), router Dual Band.
@@ -46,34 +46,8 @@
 - Planes de internet y TV: https://newfix.net/planes/
 - Zonas de cobertura: https://newfix.net/cobertura/
 - Internet por fibra óptica en Florencio Varela: https://newfix.net/internet-florencio-varela/
+- Internet por fibra óptica en Almirante Brown (Barrio Luján, Santa Inés, La 160): https://newfix.net/internet-almirante-brown/
+- Internet por fibra óptica en Berazategui (El Pato): https://newfix.net/internet-berazategui/
 - Internet + TV en Florencio Varela: https://newfix.net/internet-tv-florencio-varela/
 - Internet para empresas en Florencio Varela: https://newfix.net/internet-empresas-florencio-varela/
 - Grilla de canales: https://newfix.net/canales.html
-
-## Páginas por localidad
-- Internet por fibra óptica en Florencio Varela: https://newfix.net/internet-florencio-varela/
-- Internet dedicado para empresas en Florencio Varela: https://newfix.net/internet-empresas-florencio-varela/
-- Internet por fibra óptica en La Capilla: https://newfix.net/internet-la-capilla/
-- Internet dedicado para empresas en La Capilla: https://newfix.net/internet-dedicado-la-capilla/
-- Internet por fibra óptica en Ingeniero Allan: https://newfix.net/internet-ingeniero-allan/
-- Internet dedicado para empresas en Ingeniero Allan: https://newfix.net/internet-dedicado-ingeniero-allan/
-- Internet por fibra óptica en Bosques: https://newfix.net/internet-bosques/
-- Internet dedicado para empresas en Bosques: https://newfix.net/internet-dedicado-bosques/
-- Internet por fibra óptica en Zeballos: https://newfix.net/internet-zeballos/
-- Internet dedicado para empresas en Zeballos: https://newfix.net/internet-dedicado-zeballos/
-- Internet por fibra óptica en Villa Vatteone: https://newfix.net/internet-villa-vatteone/
-- Internet dedicado para empresas en Villa Vatteone: https://newfix.net/internet-dedicado-villa-vatteone/
-- Internet por fibra óptica en Santa Rosa: https://newfix.net/internet-santa-rosa/
-- Internet dedicado para empresas en Santa Rosa: https://newfix.net/internet-dedicado-santa-rosa/
-- Internet por fibra óptica en Gobernador Costa: https://newfix.net/internet-gobernador-costa/
-- Internet dedicado para empresas en Gobernador Costa: https://newfix.net/internet-dedicado-gobernador-costa/
-- Internet por fibra óptica en Villa Brown: https://newfix.net/internet-villa-brown/
-- Internet dedicado para empresas en Villa Brown: https://newfix.net/internet-dedicado-villa-brown/
-- Internet por fibra óptica en Don Orione: https://newfix.net/internet-don-orione/
-- Internet dedicado para empresas en Don Orione: https://newfix.net/internet-dedicado-don-orione/
-- Internet por fibra óptica en El Pato: https://newfix.net/internet-el-pato/
-- Internet dedicado para empresas en El Pato: https://newfix.net/internet-dedicado-el-pato/
-- Internet por fibra óptica en Almirante Brown: https://newfix.net/internet-almirante-brown/
-- Internet dedicado para empresas en Almirante Brown: https://newfix.net/internet-dedicado-almirante-brown/
-- Internet por fibra óptica en Berazategui: https://newfix.net/internet-berazategui/
-- Internet dedicado para empresas en Berazategui: https://newfix.net/internet-dedicado-berazategui/

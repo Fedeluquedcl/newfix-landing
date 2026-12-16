@@ -4,8 +4,8 @@ import { NewFixPricingSection, type NewFixPlanProps } from '@/components/ui/anim
 import zonasData from './data/zonas.json';
 
 // Páginas estáticas por localidad (generadas por scripts/generar-zonas.mjs)
-const ZONAS = zonasData.zonas as { slug: string; nombre: string; hogarPath?: string; dedicadoPath?: string }[];
-const zonaHogarPath = (z: (typeof ZONAS)[number]) => z.hogarPath ?? `/internet-${z.slug}/`;
+const ZONAS = zonasData.zonas as { slug: string; nombre: string }[];
+const zonaHogarPath = (z: (typeof ZONAS)[number]) => `/cobertura/#${z.slug}`;
 
 // 🎄 Modo navideño — cambiar a false para desactivar
 const CHRISTMAS_MODE = true;
@@ -1518,7 +1518,7 @@ function App() {
             </div>
           </div>
           <div className="max-w-4xl mx-auto mt-12 text-center">
-            <p className="text-white/50 text-sm mb-4">Elegí tu localidad para ver planes y cobertura:</p>
+            <p className="text-white/50 text-sm mb-4">Elegí tu localidad para ver la cobertura de fibra óptica en Varela y la zona sur:</p>
             <div className="flex flex-wrap justify-center gap-2">
               {ZONAS.map(z => (
                 <a key={z.slug} href={zonaHogarPath(z)}
