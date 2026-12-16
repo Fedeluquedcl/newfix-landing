@@ -6,10 +6,10 @@
 
   <title>Internet para Empresas en Florencio Varela | Fibra Óptica Corporativa | Newfix</title>
   <meta name="description" content="Internet por fibra óptica para empresas, comercios y PyMEs en Florencio Varela. Planes corporativos con IP pública, soporte prioritario y atención personalizada. Newfix." />
-  <link rel="canonical" href="https://newfix.net/internet-empresas-florencio-varela" />
+  <link rel="canonical" href="https://newfix.net/internet-empresas-florencio-varela/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://newfix.net/internet-empresas-florencio-varela" />
+  <meta property="og:url" content="https://newfix.net/internet-empresas-florencio-varela/" />
   <meta property="og:title" content="Internet para Empresas en Florencio Varela | Newfix" />
   <meta property="og:description" content="Fibra óptica corporativa en Florencio Varela. Planes para empresas, comercios, PyMEs e ISPs con soporte prioritario." />
   <meta property="og:image" content="https://newfix.net/newfix-logo.webp" />
@@ -19,33 +19,136 @@
 
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"LocalBusiness",
-    "@id":"https://newfix.net/#organization",
-    "name":"Newfix",
-    "url":"https://newfix.net",
-    "telephone":"+5491123241875",
-    "email":"contacto@newfix.net",
-    "address":{"@type":"PostalAddress","streetAddress":"C550 N829","addressLocality":"Florencio Varela","addressRegion":"Buenos Aires","addressCountry":"AR"},
-    "openingHoursSpecification":[
-      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"},
-      {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}
-    ],
-    "description":"Proveedor de internet por fibra óptica para empresas, comercios y PyMEs en Florencio Varela.",
-    "areaServed":{"@type":"AdministrativeArea","name":"Florencio Varela, Buenos Aires, Argentina"}
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"FAQPage",
-    "mainEntity":[
-      {"@type":"Question","name":"¿Newfix ofrece internet para empresas y comercios?","acceptedAnswer":{"@type":"Answer","text":"Sí. Newfix ofrece planes corporativos por fibra óptica con IP pública, soporte prioritario y atención personalizada para comercios, empresas, PyMEs e ISPs en Florencio Varela."}},
-      {"@type":"Question","name":"¿Los planes empresariales incluyen IP pública?","acceptedAnswer":{"@type":"Answer","text":"Sí. Los planes corporativos de Newfix incluyen IP pública. Consultanos para analizar los detalles técnicos según tu necesidad."}},
-      {"@type":"Question","name":"¿Newfix puede ser proveedor mayorista para ISPs?","acceptedAnswer":{"@type":"Answer","text":"Sí. Newfix ofrece soluciones inalámbricas y enlaces dedicados para ISPs y proveedores que operan en la zona sur del Gran Buenos Aires."}},
-      {"@type":"Question","name":"¿Cómo consulto los planes para mi empresa?","acceptedAnswer":{"@type":"Answer","text":"Escribinos por WhatsApp al +54 9 11 2324-1875 con tu dirección y cantidad de usuarios aproximada. Analizamos tu caso y te presentamos las opciones disponibles."}},
-      {"@type":"Question","name":"¿Newfix tiene cobertura para empresas fuera de Florencio Varela?","acceptedAnswer":{"@type":"Answer","text":"Sí. Además de Florencio Varela, Newfix tiene cobertura en zonas de Almirante Brown (Barrio Luján, Santa Inés, La 160) y Berazategui (El Pato). Consultanos para verificar disponibilidad en tu domicilio."}}
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "InternetServiceProvider",
+        "@id": "https://newfix.net/#organization",
+        "name": "Newfix",
+        "url": "https://newfix.net/",
+        "logo": "https://newfix.net/newfix-logo.webp",
+        "image": "https://newfix.net/newfix-logo.webp",
+        "telephone": "+5491123241875",
+        "email": "contacto@newfix.net",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "C550 N829",
+          "addressLocality": "Florencio Varela",
+          "addressRegion": "Buenos Aires",
+          "addressCountry": "AR"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "09:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "13:00"
+          }
+        ],
+        "description": "Proveedor de internet por fibra óptica para empresas, comercios, PyMEs e ISPs en Florencio Varela.",
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Florencio Varela, Buenos Aires, Argentina"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://newfix.net/internet-empresas-florencio-varela/#servicio",
+        "serviceType": "Internet dedicado",
+        "name": "Internet para empresas en Florencio Varela",
+        "url": "https://newfix.net/internet-empresas-florencio-varela/",
+        "provider": {
+          "@id": "https://newfix.net/#organization"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Florencio Varela, Buenos Aires, Argentina"
+        },
+        "audience": {
+          "@type": "BusinessAudience",
+          "name": "Empresas, comercios, PyMEs e ISPs"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Newfix ofrece internet para empresas y comercios?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Newfix ofrece planes corporativos por fibra óptica con IP pública, soporte prioritario y atención personalizada para comercios, empresas, PyMEs e ISPs en Florencio Varela y zona sur del GBA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Los planes empresariales incluyen IP pública?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Los planes corporativos de Newfix incluyen IP pública. Consultanos para analizar los detalles técnicos según tu necesidad específica."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Newfix puede ser proveedor mayorista para ISPs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Newfix ofrece soluciones inalámbricas y enlaces dedicados para ISPs y proveedores que operan en la zona sur del Gran Buenos Aires. Consultanos por WhatsApp para analizar tu caso."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo consulto los planes para mi empresa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Escribinos por WhatsApp al +54 9 11 2324-1875 con tu dirección y el tipo de uso aproximado. Analizamos tu caso y te presentamos las opciones disponibles en tu zona."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Newfix cubre zonas fuera de Florencio Varela?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Además de Florencio Varela, Newfix tiene cobertura en zonas de Almirante Brown (Barrio Luján, Santa Inés, La 160 y Don Orione) y Berazategui (El Pato). Mirá todas las zonas o consultanos para verificar disponibilidad en tu domicilio."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://newfix.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cobertura",
+            "item": "https://newfix.net/cobertura/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Empresas en Florencio Varela",
+            "item": "https://newfix.net/internet-empresas-florencio-varela/"
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -81,10 +184,13 @@
   </div>
 </nav>
 
+<!-- TODO Fede: el sitio no publica SLA, ancho de banda garantizado ni tiempos de respuesta para empresas. Si existen, sumarlos en beneficios y FAQ. -->
+
 <!-- HERO -->
 <section class="hero section-deep" id="inicio">
   <div class="hero-bg" style="background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(34,211,238,.09) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(99,102,241,.07) 0%,transparent 60%);" aria-hidden="true"></div>
   <div class="container hero-content">
+    <nav class="breadcrumb fade-up" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li><a href="/cobertura/">Cobertura</a></li><li><span aria-current="page">Empresas en Florencio Varela</span></li></ol></nav>
     <div class="fade-up">
       <span class="chip">✦ Florencio Varela · Soluciones Corporativas</span>
     </div>
@@ -240,9 +346,29 @@
       </div>
       <div class="faq-item" role="listitem">
         <button class="faq-question" aria-expanded="false">¿Newfix cubre zonas fuera de Florencio Varela?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div class="faq-answer"><div class="faq-answer-inner">Sí. Además de Florencio Varela, Newfix tiene cobertura en zonas de Almirante Brown (Barrio Luján, Santa Inés, La 160) y Berazategui (El Pato). Consultanos para verificar disponibilidad en tu domicilio.</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Sí. Además de Florencio Varela, Newfix tiene cobertura en zonas de Almirante Brown (Barrio Luján, Santa Inés, La 160 y Don Orione) y Berazategui (El Pato). Mirá <a href="/cobertura/" class="accent-link">todas las zonas</a> o consultanos para verificar disponibilidad en tu domicilio.</div></div>
       </div>
     </div>
+    <!-- zonas-links:start (generado por scripts/generar-zonas.mjs) -->
+    <div class="fade-up" style="text-align:center;margin-top:28px;">
+      <p style="color:var(--text-muted);font-size:15px;">Internet para empresas en otras zonas:</p>
+      <div class="zone-links">
+        <a href="/internet-dedicado-la-capilla/">Empresas en La Capilla</a>
+        <a href="/internet-dedicado-ingeniero-allan/">Empresas en Ingeniero Allan</a>
+        <a href="/internet-dedicado-bosques/">Empresas en Bosques</a>
+        <a href="/internet-dedicado-zeballos/">Empresas en Zeballos</a>
+        <a href="/internet-dedicado-villa-vatteone/">Empresas en Villa Vatteone</a>
+        <a href="/internet-dedicado-santa-rosa/">Empresas en Santa Rosa</a>
+        <a href="/internet-dedicado-gobernador-costa/">Empresas en Gobernador Costa</a>
+        <a href="/internet-dedicado-villa-brown/">Empresas en Villa Brown</a>
+        <a href="/internet-dedicado-don-orione/">Empresas en Don Orione</a>
+        <a href="/internet-dedicado-el-pato/">Empresas en El Pato</a>
+        <a href="/internet-dedicado-almirante-brown/">Empresas en Almirante Brown</a>
+        <a href="/internet-dedicado-berazategui/">Empresas en Berazategui</a>
+        <a href="/cobertura/">Ver todas las zonas →</a>
+      </div>
+    </div>
+    <!-- zonas-links:end -->
   </div>
 </section>
 
@@ -254,13 +380,13 @@
       <h2 style="font-size:clamp(20px,3vw,28px);">Más servicios en Florencio Varela</h2>
     </div>
     <div class="xlinks fade-up">
-      <a href="/internet-florencio-varela" class="xlink-card">
+      <a href="/internet-florencio-varela/" class="xlink-card">
         <div class="xlink-emoji">🌐</div>
         <div class="xlink-title">Solo Internet</div>
         <div class="xlink-desc">Planes de fibra óptica para hogar desde 300 Mbps, sin límite de datos e instalación gratuita.</div>
         <div class="xlink-arrow">Ver planes →</div>
       </a>
-      <a href="/internet-tv-florencio-varela" class="xlink-card">
+      <a href="/internet-tv-florencio-varela/" class="xlink-card">
         <div class="xlink-emoji">📺</div>
         <div class="xlink-title">Internet + TV</div>
         <div class="xlink-desc">Fibra óptica + GigaredPlay. Más de 80 canales en vivo, sin decodificador ni antena.</div>
@@ -290,6 +416,22 @@
 <!-- FOOTER -->
 <footer>
   <div class="container">
+    <!-- footer-nav:start (generado por scripts/generar-zonas.mjs) -->
+    <nav class="footer-nav" aria-label="Enlaces del sitio">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/planes/">Planes</a></li>
+        <li><a href="/cobertura/">Zonas de cobertura</a></li>
+        <li><a href="/internet-florencio-varela/">Internet en Florencio Varela</a></li>
+        <li><a href="/internet-tv-florencio-varela/">Internet + TV</a></li>
+        <li><a href="/internet-empresas-florencio-varela/">Internet para empresas</a></li>
+        <li><a href="/internet-almirante-brown/">Almirante Brown</a></li>
+        <li><a href="/internet-berazategui/">Berazategui</a></li>
+        <li><a href="/canales.html">Grilla de canales</a></li>
+      </ul>
+    </nav>
+    <p class="footer-contact">Newfix · C550 N829, Florencio Varela, Buenos Aires · WhatsApp <a href="https://wa.me/5491123241875">+54 9 11 2324-1875</a> · <a href="mailto:contacto@newfix.net">contacto@newfix.net</a></p>
+    <!-- footer-nav:end -->
     <img class="footer-logo" src="/newfix-logo.webp" alt="NewFix Logo" loading="lazy" width="120" height="48" />
     <p class="footer-copy">&copy; 2025 NewFix. Todos los derechos reservados.</p>
     <img class="footer-afip" src="http://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal AFIP" loading="lazy" width="60" />

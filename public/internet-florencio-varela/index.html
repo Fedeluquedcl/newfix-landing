@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Internet por Fibra Óptica en Florencio Varela | Newfix</title>
+  <title>Internet por Fibra Óptica en Florencio Varela: Planes y Barrios | Newfix</title>
   <meta name="description" content="Internet por fibra óptica en Florencio Varela. Planes de alta velocidad, conexión estable, instalación gratuita y soporte técnico local. Consultá cobertura con Newfix." />
-  <link rel="canonical" href="https://newfix.net/internet-florencio-varela" />
+  <link rel="canonical" href="https://newfix.net/internet-florencio-varela/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://newfix.net/internet-florencio-varela" />
-  <meta property="og:title" content="Internet por Fibra Óptica en Florencio Varela | Newfix" />
+  <meta property="og:url" content="https://newfix.net/internet-florencio-varela/" />
+  <meta property="og:title" content="Internet por Fibra Óptica en Florencio Varela: Planes y Barrios | Newfix" />
   <meta property="og:description" content="Internet por fibra óptica en Florencio Varela. Planes desde 300 Mbps, sin límite de datos e instalación gratuita." />
   <meta property="og:image" content="https://newfix.net/newfix-logo.webp" />
   <meta property="og:site_name" content="Newfix" />
@@ -19,34 +19,172 @@
 
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"InternetCafe",
-    "@id":"https://newfix.net/#organization",
-    "name":"Newfix",
-    "url":"https://newfix.net",
-    "telephone":"+5491123241875",
-    "email":"contacto@newfix.net",
-    "address":{"@type":"PostalAddress","streetAddress":"C550 N829","addressLocality":"Florencio Varela","addressRegion":"Buenos Aires","addressCountry":"AR"},
-    "openingHoursSpecification":[
-      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"},
-      {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}
-    ],
-    "description":"Proveedor de internet por fibra óptica en Florencio Varela y zona sur del Gran Buenos Aires.",
-    "areaServed":{"@type":"AdministrativeArea","name":"Florencio Varela, Buenos Aires, Argentina"}
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"FAQPage",
-    "mainEntity":[
-      {"@type":"Question","name":"¿Newfix tiene fibra óptica en Florencio Varela?","acceptedAnswer":{"@type":"Answer","text":"Sí. Newfix opera con tecnología de fibra óptica FTTH en Florencio Varela, con cobertura en barrios como San Jorge 1 y 2, Villa Argentina, Santa Rosa, La Paloma, La Esperanza, Las Casitas y otros."}},
-      {"@type":"Question","name":"¿Cómo sé si hay cobertura en mi domicilio?","acceptedAnswer":{"@type":"Answer","text":"Mandanos tu dirección por WhatsApp al +54 9 11 2324-1875 y verificamos disponibilidad en tu zona."}},
-      {"@type":"Question","name":"¿Qué velocidad de internet puedo contratar en Florencio Varela?","acceptedAnswer":{"@type":"Answer","text":"Ofrecemos planes de 300 MB, 500 Mbps y 800 Mbps. Todos son simétricos y sin límite de datos."}},
-      {"@type":"Question","name":"¿La instalación tiene costo?","acceptedAnswer":{"@type":"Answer","text":"No. La instalación es gratuita. Coordinamos una visita técnica al momento de contratar."}},
-      {"@type":"Question","name":"¿Newfix ofrece internet para empresas y comercios?","acceptedAnswer":{"@type":"Answer","text":"Sí. Contamos con planes corporativos con IP pública, soporte prioritario y atención personalizada."}},
-      {"@type":"Question","name":"¿Cómo contrato el servicio?","acceptedAnswer":{"@type":"Answer","text":"Escribinos por WhatsApp al +54 9 11 2324-1875 con tu dirección. Verificamos cobertura, acordamos la instalación y coordinamos la fecha."}}
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "InternetServiceProvider",
+        "@id": "https://newfix.net/#organization",
+        "name": "Newfix",
+        "url": "https://newfix.net/",
+        "logo": "https://newfix.net/newfix-logo.webp",
+        "image": "https://newfix.net/newfix-logo.webp",
+        "telephone": "+5491123241875",
+        "email": "contacto@newfix.net",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "C550 N829",
+          "addressLocality": "Florencio Varela",
+          "addressRegion": "Buenos Aires",
+          "addressCountry": "AR"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "09:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "13:00"
+          }
+        ],
+        "description": "Proveedor local de internet por fibra óptica FTTH en Florencio Varela y zona sur del Gran Buenos Aires.",
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Florencio Varela, Buenos Aires, Argentina"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://newfix.net/internet-florencio-varela/#servicio",
+        "serviceType": "Internet por fibra óptica",
+        "name": "Internet por fibra óptica en Florencio Varela",
+        "url": "https://newfix.net/internet-florencio-varela/",
+        "provider": {
+          "@id": "https://newfix.net/#organization"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Florencio Varela, Buenos Aires, Argentina"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué internet hay en Florencio Varela?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En Florencio Varela podés contratar internet por fibra óptica FTTH con Newfix, un proveedor local con oficina en C550 N829. Los planes son simétricos de 300, 500 y 800 Mbps, sin límite de datos y con instalación gratuita. También hay planes de internet + TV con GigaredPlay o DGO."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué empresas de fibra óptica hay en Florencio Varela?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Newfix es una empresa local de fibra óptica de Florencio Varela, con red FTTH en barrios como San Jorge, Villa Argentina, La Paloma, La Esperanza y Santa Rosa, oficina en C550 N829 y atención por WhatsApp con su propio equipo. Para saber qué opciones tenés en tu cuadra, consultá tu dirección."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Newfix llega a Almirante Brown?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. En Almirante Brown, Newfix tiene red de fibra óptica en Barrio Luján, Santa Inés y La 160, y también en Don Orione. Mirá la página de internet en Almirante Brown o consultá tu dirección por WhatsApp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Newfix llega a Berazategui?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, a la zona de El Pato, sobre el límite con Florencio Varela. Mirá la página de internet en El Pato; para otras zonas de Berazategui, consultá tu dirección por WhatsApp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Newfix tiene fibra óptica en Florencio Varela?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Newfix opera con tecnología FTTH en Florencio Varela, con cobertura en barrios como San Jorge 1 y 2, Villa Argentina, Santa Rosa, La Paloma, La Esperanza, Barrio Luján, Las Casitas y más. La red sigue creciendo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo sé si hay cobertura en mi domicilio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mandanos tu dirección por WhatsApp al +54 9 11 2324-1875 y verificamos disponibilidad. La consulta es sin cargo y sin compromiso."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué velocidad de internet puedo contratar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ofrecemos planes de 300 Mbps, 500 Mbps y 800 Mbps. Todos son simétricos (misma velocidad de bajada y subida) y sin límite de datos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿La instalación tiene costo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. La instalación es gratuita. Coordinamos la visita técnica al momento de contratar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Newfix ofrece internet para comercios y empresas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Contamos con planes corporativos con IP pública, soporte prioritario y atención personalizada. Consultanos por WhatsApp para analizar tu caso."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo solicito la instalación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Escribinos por WhatsApp con tu dirección. Verificamos cobertura, te informamos los planes disponibles y coordinamos la fecha de instalación."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://newfix.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cobertura",
+            "item": "https://newfix.net/cobertura/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Florencio Varela",
+            "item": "https://newfix.net/internet-florencio-varela/"
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -86,6 +224,7 @@
 <section class="hero section-deep" id="inicio">
   <div class="hero-bg" style="background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(34,211,238,.11) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(59,130,246,.07) 0%,transparent 60%);" aria-hidden="true"></div>
   <div class="container hero-content">
+    <nav class="breadcrumb fade-up" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li><a href="/cobertura/">Cobertura</a></li><li><span aria-current="page">Florencio Varela</span></li></ol></nav>
     <div class="fade-up">
       <span class="chip">✦ Florencio Varela · Fibra Óptica FTTH</span>
     </div>
@@ -167,11 +306,37 @@
       <h2>Internet en Florencio Varela y alrededores</h2>
       <p>Newfix cuenta con red de fibra óptica en distintas zonas del partido de Florencio Varela y municipios linderos.</p>
     </div>
-    <div id="coverage-render" class="fade-up"></div>
+    <div id="coverage-render" class="fade-up">
+      <div class="coverage-grid">
+        <div class="coverage-card coverage-cyan"><div class="coverage-title"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Florencio Varela</div><ul class="coverage-list"><li>San Jorge 1 y 2</li><li>Villa Argentina</li><li>La Paloma</li><li>La Esperanza</li><li>Defensa</li><li>Las Casitas 1 y 2</li><li>Santa Rosa</li><li>Barrio Luján</li><li>La Colorada</li><li>Los Pilares</li><li>Alpino</li></ul></div>
+        <div class="coverage-card coverage-blue"><div class="coverage-title"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Almirante Brown</div><ul class="coverage-list"><li>Barrio Luján</li><li>Santa Inés</li><li>La 160</li></ul></div>
+        <div class="coverage-card coverage-white"><div class="coverage-title"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Berazategui</div><ul class="coverage-list"><li>El Pato</li></ul></div>
+      </div>
+    </div>
     <p class="coverage-note fade-up"><strong>¿No encontrás tu barrio?</strong> Consultanos igualmente. Nuestra red continúa expandiéndose.</p>
     <div style="text-align:center;" class="fade-up">
       <a href="#wa-cobertura" class="btn-primary" data-event="click_check_coverage">Consultar mi domicilio</a>
     </div>
+    <!-- zonas-links:start (generado por scripts/generar-zonas.mjs) -->
+    <div class="fade-up" style="text-align:center;margin-top:28px;">
+      <p style="color:var(--text-muted);font-size:15px;">También tenemos páginas para cada localidad:</p>
+      <div class="zone-links">
+        <a href="/internet-la-capilla/">Internet en La Capilla</a>
+        <a href="/internet-ingeniero-allan/">Internet en Ingeniero Allan</a>
+        <a href="/internet-bosques/">Internet en Bosques</a>
+        <a href="/internet-zeballos/">Internet en Zeballos</a>
+        <a href="/internet-villa-vatteone/">Internet en Villa Vatteone</a>
+        <a href="/internet-santa-rosa/">Internet en Santa Rosa</a>
+        <a href="/internet-gobernador-costa/">Internet en Gobernador Costa</a>
+        <a href="/internet-villa-brown/">Internet en Villa Brown</a>
+        <a href="/internet-don-orione/">Internet en Don Orione</a>
+        <a href="/internet-el-pato/">Internet en El Pato</a>
+        <a href="/internet-almirante-brown/">Internet en Almirante Brown</a>
+        <a href="/internet-berazategui/">Internet en Berazategui</a>
+        <a href="/cobertura/">Ver todas las zonas →</a>
+      </div>
+    </div>
+    <!-- zonas-links:end -->
   </div>
 </section>
 
@@ -198,7 +363,7 @@
       </div>
       <div class="card local-item">
         <div class="local-num">04</div>
-        <div><div class="benefit-title">Oficina en Florencio Varela</div><div class="benefit-text">Podés acercarte a C550 N829. Lun–Vie 9 a 16 hs, Sáb 9 a 13 hs.</div></div>
+        <div><div class="benefit-title">Oficina en Florencio Varela</div><div class="benefit-text">Podés acercarte a C550 N829. Lun–Vie 9 a 13 y 14 a 16 hs, Sáb 9 a 13 hs.</div></div>
       </div>
     </div>
   </div>
@@ -229,6 +394,22 @@
     </div>
     <div class="faq-list fade-up" role="list">
       <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false">¿Qué internet hay en Florencio Varela?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><div class="faq-answer-inner">En Florencio Varela podés contratar internet por fibra óptica FTTH con Newfix, un proveedor local con oficina en C550 N829. Los planes son simétricos de 300, 500 y 800 Mbps, sin límite de datos y con instalación gratuita. También hay planes de internet + TV con GigaredPlay o DGO.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false">¿Qué empresas de fibra óptica hay en Florencio Varela?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Newfix es una empresa local de fibra óptica de Florencio Varela, con red FTTH en barrios como San Jorge, Villa Argentina, La Paloma, La Esperanza y Santa Rosa, oficina en C550 N829 y atención por WhatsApp con su propio equipo. Para saber qué opciones tenés en tu cuadra, consultá tu dirección.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false">¿Newfix llega a Almirante Brown?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Sí. En Almirante Brown, Newfix tiene red de fibra óptica en Barrio Luján, Santa Inés y La 160, y también en Don Orione. Mirá la página de <a href="/internet-almirante-brown/" class="accent-link">internet en Almirante Brown</a> o consultá tu dirección por WhatsApp.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false">¿Newfix llega a Berazategui?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Sí, a la zona de El Pato, sobre el límite con Florencio Varela. Mirá la página de <a href="/internet-el-pato/" class="accent-link">internet en El Pato</a>; para otras zonas de <a href="/internet-berazategui/" class="accent-link">Berazategui</a>, consultá tu dirección por WhatsApp.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
         <button class="faq-question" aria-expanded="false">¿Newfix tiene fibra óptica en Florencio Varela?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="faq-answer"><div class="faq-answer-inner">Sí. Newfix opera con tecnología FTTH en Florencio Varela, con cobertura en barrios como San Jorge 1 y 2, Villa Argentina, Santa Rosa, La Paloma, La Esperanza, Barrio Luján, Las Casitas y más. La red sigue creciendo.</div></div>
       </div>
@@ -238,7 +419,7 @@
       </div>
       <div class="faq-item" role="listitem">
         <button class="faq-question" aria-expanded="false">¿Qué velocidad de internet puedo contratar?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div class="faq-answer"><div class="faq-answer-inner">Ofrecemos planes de 300 MB, 500 Mbps y 800 Mbps. Todos son simétricos (misma velocidad de bajada y subida) y sin límite de datos.</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Ofrecemos planes de 300 Mbps, 500 Mbps y 800 Mbps. Todos son simétricos (misma velocidad de bajada y subida) y sin límite de datos.</div></div>
       </div>
       <div class="faq-item" role="listitem">
         <button class="faq-question" aria-expanded="false">¿La instalación tiene costo?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -264,16 +445,16 @@
       <h2 style="font-size:clamp(20px,3vw,28px);">Más servicios en Florencio Varela</h2>
     </div>
     <div style="text-align:center;margin-bottom:20px;" class="fade-up">
-      <a href="/planes" class="btn-secondary" style="display:inline-block;" data-event="click_ver_todos_planes">Ver todos los planes →</a>
+      <a href="/planes/" class="btn-secondary" style="display:inline-block;" data-event="click_ver_todos_planes">Ver todos los planes →</a>
     </div>
     <div class="xlinks fade-up">
-      <a href="/internet-tv-florencio-varela" class="xlink-card">
+      <a href="/internet-tv-florencio-varela/" class="xlink-card">
         <div class="xlink-emoji">📺</div>
         <div class="xlink-title">Internet + TV</div>
         <div class="xlink-desc">Fibra óptica + GigaredPlay. Más de 80 canales en vivo, sin antena ni decodificador.</div>
         <div class="xlink-arrow">Ver planes →</div>
       </a>
-      <a href="/internet-empresas-florencio-varela" class="xlink-card">
+      <a href="/internet-empresas-florencio-varela/" class="xlink-card">
         <div class="xlink-emoji">🏢</div>
         <div class="xlink-title">Internet para Empresas</div>
         <div class="xlink-desc">Soluciones corporativas, IP pública y soporte prioritario para comercios y PyMEs.</div>
@@ -303,6 +484,22 @@
 <!-- FOOTER -->
 <footer>
   <div class="container">
+    <!-- footer-nav:start (generado por scripts/generar-zonas.mjs) -->
+    <nav class="footer-nav" aria-label="Enlaces del sitio">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/planes/">Planes</a></li>
+        <li><a href="/cobertura/">Zonas de cobertura</a></li>
+        <li><a href="/internet-florencio-varela/">Internet en Florencio Varela</a></li>
+        <li><a href="/internet-tv-florencio-varela/">Internet + TV</a></li>
+        <li><a href="/internet-empresas-florencio-varela/">Internet para empresas</a></li>
+        <li><a href="/internet-almirante-brown/">Almirante Brown</a></li>
+        <li><a href="/internet-berazategui/">Berazategui</a></li>
+        <li><a href="/canales.html">Grilla de canales</a></li>
+      </ul>
+    </nav>
+    <p class="footer-contact">Newfix · C550 N829, Florencio Varela, Buenos Aires · WhatsApp <a href="https://wa.me/5491123241875">+54 9 11 2324-1875</a> · <a href="mailto:contacto@newfix.net">contacto@newfix.net</a></p>
+    <!-- footer-nav:end -->
     <img class="footer-logo" src="/newfix-logo.webp" alt="NewFix Logo" loading="lazy" width="120" height="48" />
     <p class="footer-copy">&copy; 2025 NewFix. Todos los derechos reservados.</p>
     <img class="footer-afip" src="http://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal AFIP" loading="lazy" width="60" />

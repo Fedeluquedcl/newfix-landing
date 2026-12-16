@@ -1,6 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Clock, Shield, MapPin, Wifi, CheckCircle2, ChevronDown, Mail, Instagram, Facebook, Menu, X, Network, Globe, Zap } from 'lucide-react';
 import { NewFixPricingSection, type NewFixPlanProps } from '@/components/ui/animated-glassy-pricing';
+import zonasData from './data/zonas.json';
+
+// Páginas estáticas por localidad (generadas por scripts/generar-zonas.mjs)
+const ZONAS = zonasData.zonas as { slug: string; nombre: string; hogarPath?: string; dedicadoPath?: string }[];
+const zonaHogarPath = (z: (typeof ZONAS)[number]) => z.hogarPath ?? `/internet-${z.slug}/`;
 
 // 🎄 Modo navideño — cambiar a false para desactivar
 const CHRISTMAS_MODE = true;
@@ -1095,8 +1100,11 @@ const ChristmasHeroSection = () => (
         }}>
           Felices fiestas
         </p>
-        <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">
+        <p className="text-2xl md:text-4xl font-bold text-white/90 tracking-wide mb-3">
           NEWFIX Fibra
+        </p>
+        <h1 className="text-[2rem] leading-tight sm:text-5xl md:text-6xl font-bold text-white mb-4 max-w-4xl mx-auto text-balance">
+          Internet por fibra óptica en Florencio Varela
         </h1>
         <p className="text-xl md:text-2xl text-white/70 mb-2">
           Conexión simétrica desde 300 Mbps
@@ -1203,7 +1211,8 @@ function App() {
           <HeroCanvas />
           <div className="absolute inset-0 flex items-center justify-center z-10">
             <div className="container mx-auto px-6 text-center">
-              <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">NEWFIX Fibra</h1>
+              <p className="text-2xl md:text-4xl font-bold text-white/90 tracking-wide mb-3">NEWFIX Fibra</p>
+              <h1 className="text-[2rem] leading-tight sm:text-5xl md:text-6xl font-bold text-white mb-4 max-w-4xl mx-auto text-balance">Internet por fibra óptica en Florencio Varela</h1>
               <p className="text-xl md:text-2xl text-white/70 mb-2">Conexión simétrica desde 300 Mbps</p>
               <p className="text-base md:text-lg text-white/50 mb-10">Florencio Varela · Almirante Brown · Berazategui</p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -1470,7 +1479,7 @@ function App() {
             <div className="backdrop-blur-sm bg-white/5 border border-cyan-400/20 p-8 rounded-2xl hover:border-cyan-400/40 transition-all">
               <h3 className="text-xl font-bold text-cyan-400 mb-6 flex items-center"><MapPin className="h-5 w-5 mr-2" />Florencio Varela</h3>
               <ul className="space-y-2 text-white/60">
-                {['San Jorge 1, 2','Villa Argentina','La Paloma','La Esperanza','Defensa','Las Casitas 1,2','Santa Rosa','Barrio Lujan','La Colorada','Los Pilares','Alpino'].map(b => (
+                {['San Jorge 1 y 2','Villa Argentina','La Paloma','La Esperanza','Defensa','Las Casitas 1 y 2','Santa Rosa','Barrio Luján','La Colorada','Los Pilares','Alpino'].map(b => (
                   <li key={b} className="flex items-start"><span className="text-cyan-400 mr-2">•</span><span>{b}</span></li>
                 ))}
               </ul>
@@ -1489,6 +1498,20 @@ function App() {
                 <li className="flex items-start"><span className="text-white/40 mr-2">•</span><span>El Pato</span></li>
               </ul>
             </div>
+          </div>
+          <div className="max-w-4xl mx-auto mt-12 text-center">
+            <p className="text-white/50 text-sm mb-4">Elegí tu localidad para ver planes y cobertura:</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {ZONAS.map(z => (
+                <a key={z.slug} href={zonaHogarPath(z)}
+                  className="px-4 py-2 rounded-full border border-white/10 bg-white/5 text-white/60 text-sm hover:border-cyan-400/40 hover:text-cyan-300 transition-colors">
+                  {z.nombre}
+                </a>
+              ))}
+            </div>
+            <a href="/cobertura/" className="inline-block mt-6 text-cyan-400 hover:text-cyan-300 text-sm font-semibold">
+              Ver todas las zonas de cobertura →
+            </a>
           </div>
         </div>
       </section>
@@ -1648,6 +1671,22 @@ function App() {
       <footer className="bg-[#060606] border-t border-white/10 text-white py-10">
         <div className="container mx-auto px-6">
           <div className="flex flex-col items-center space-y-4">
+            <nav aria-label="Enlaces del sitio" className="max-w-3xl">
+              <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+                {[
+                  ['/planes/', 'Planes'],
+                  ['/cobertura/', 'Zonas de cobertura'],
+                  ['/internet-florencio-varela/', 'Internet en Florencio Varela'],
+                  ['/internet-tv-florencio-varela/', 'Internet + TV'],
+                  ['/internet-empresas-florencio-varela/', 'Internet para empresas'],
+                  ['/internet-almirante-brown/', 'Almirante Brown'],
+                  ['/internet-berazategui/', 'Berazategui'],
+                  ['/canales.html', 'Grilla de canales'],
+                ].map(([href, label]) => (
+                  <li key={href}><a href={href} className="text-white/50 hover:text-cyan-400 transition-colors">{label}</a></li>
+                ))}
+              </ul>
+            </nav>
             <img
               src="/newfix-logo.webp"
               alt="NewFix Logo" className="h-12 w-auto opacity-80"
