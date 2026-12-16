@@ -72,10 +72,24 @@
         "provider": {
           "@id": "https://newfix.net/#organization"
         },
-        "areaServed": {
-          "@type": "AdministrativeArea",
-          "name": "Florencio Varela, Buenos Aires, Argentina"
-        },
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "Zona Sur del Gran Buenos Aires"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Florencio Varela, Buenos Aires, Argentina"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Almirante Brown, Buenos Aires, Argentina"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Berazategui (El Pato), Buenos Aires, Argentina"
+          }
+        ],
         "audience": {
           "@type": "BusinessAudience",
           "name": "Empresas, comercios, PyMEs e ISPs"
@@ -118,10 +132,26 @@
           },
           {
             "@type": "Question",
+            "name": "¿El servicio para empresas tiene SLA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. El servicio para empresas de Newfix es un servicio con SLA. Escribinos por WhatsApp y te pasamos las condiciones del SLA según tu caso."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hasta dónde llega el internet dedicado de Newfix?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El servicio dedicado para empresas llega a toda la Zona Sur del GBA, por ejemplo Florencio Varela, Almirante Brown y Berazategui, y se cotiza según la dirección y el tipo de uso. Escribinos por WhatsApp con tu dirección para confirmar la disponibilidad."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "¿Newfix cubre zonas fuera de Florencio Varela?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Además de Florencio Varela, Newfix tiene cobertura en zonas de Almirante Brown (Barrio Luján, Santa Inés y La 160), Berazategui (El Pato) y otras localidades como Don Orione. Mirá todas las zonas o consultanos para verificar disponibilidad en tu domicilio."
+              "text": "Sí. El internet dedicado para empresas llega a toda la Zona Sur del GBA. Para internet hogar, además de Florencio Varela, Newfix tiene cobertura en zonas de Almirante Brown (Barrio Luján, Santa Inés y La 160), Berazategui (El Pato) y otras localidades como Don Orione. Mirá todas las zonas o consultanos para verificar disponibilidad en tu domicilio."
             }
           }
         ]
@@ -184,7 +214,7 @@
   </div>
 </nav>
 
-<!-- TODO Fede: el sitio no publica SLA, ancho de banda garantizado ni tiempos de respuesta para empresas. Si existen, sumarlos en beneficios y FAQ. -->
+<!-- TODO Fede: pasar los valores del SLA para empresas (porcentaje de disponibilidad y tiempos de respuesta) para publicarlos en beneficios y FAQ. -->
 
 <!-- HERO -->
 <section class="hero section-deep" id="inicio">
@@ -215,7 +245,7 @@
     <div class="section-header fade-up">
       <span class="chip">✦ Para empresas y comercios</span>
       <h2>Conectividad empresarial en Florencio Varela</h2>
-      <p>Soluciones de fibra óptica para comercios, PyMEs y empresas que necesitan una conexión estable, rápida y con soporte técnico local. El servicio dedicado también llega a Almirante Brown y a Berazategui (El Pato), y se cotiza según la dirección y el tipo de uso.</p>
+      <p>Soluciones de fibra óptica para comercios, PyMEs y empresas que necesitan una conexión estable, rápida y con soporte técnico local. Es un servicio con SLA. El servicio dedicado llega a toda la Zona Sur del GBA (por ejemplo Florencio Varela, Almirante Brown y Berazategui) y se cotiza según la dirección y el tipo de uso.</p>
     </div>
 
     <div class="biz-grid fade-up">
@@ -230,6 +260,7 @@
           <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Fibra óptica FTTH simétrica</li>
           <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>IP pública disponible</li>
           <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Soporte prioritario</li>
+          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Servicio con SLA</li>
           <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Atención personalizada</li>
           <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Instalación gratuita</li>
         </ul>
@@ -283,6 +314,10 @@
       <div class="card benefit-item fade-up">
         <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
         <div><div class="benefit-title">Soporte prioritario</div><div class="benefit-text">Atención prioritaria para clientes empresariales. Sabemos que tu conexión es parte de tu negocio.</div></div>
+      </div>
+      <div class="card benefit-item fade-up">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="benefit-title">Servicio con SLA</div><div class="benefit-text">El servicio para empresas cuenta con SLA. Consultanos por las condiciones según tu caso.</div></div>
       </div>
       <div class="card benefit-item fade-up">
         <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
@@ -345,8 +380,16 @@
         <div class="faq-answer"><div class="faq-answer-inner">Escribinos por WhatsApp al +54 9 11 2324-1875 con tu dirección y el tipo de uso aproximado. Analizamos tu caso y te presentamos las opciones disponibles en tu zona.</div></div>
       </div>
       <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false">¿El servicio para empresas tiene SLA?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Sí. El servicio para empresas de Newfix es un servicio con SLA. Escribinos por WhatsApp y te pasamos las condiciones del SLA según tu caso.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false">¿Hasta dónde llega el internet dedicado de Newfix?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><div class="faq-answer-inner">El servicio dedicado para empresas llega a toda la Zona Sur del GBA, por ejemplo Florencio Varela, Almirante Brown y Berazategui, y se cotiza según la dirección y el tipo de uso. Escribinos por WhatsApp con tu dirección para confirmar la disponibilidad.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
         <button class="faq-question" aria-expanded="false">¿Newfix cubre zonas fuera de Florencio Varela?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div class="faq-answer"><div class="faq-answer-inner">Sí. Además de Florencio Varela, Newfix tiene cobertura en zonas de Almirante Brown (Barrio Luján, Santa Inés y La 160), Berazategui (El Pato) y otras localidades como Don Orione. Mirá <a href="/cobertura/" class="accent-link">todas las zonas</a> o consultanos para verificar disponibilidad en tu domicilio.</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Sí. El internet dedicado para empresas llega a toda la Zona Sur del GBA. Para internet hogar, además de Florencio Varela, Newfix tiene cobertura en zonas de Almirante Brown (Barrio Luján, Santa Inés y La 160), Berazategui (El Pato) y otras localidades como Don Orione. Mirá <a href="/cobertura/" class="accent-link">todas las zonas</a> o consultanos para verificar disponibilidad en tu domicilio.</div></div>
       </div>
     </div>
     <!-- zonas-links:start (generado por scripts/generar-zonas.mjs) -->

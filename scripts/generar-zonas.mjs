@@ -496,7 +496,7 @@ function pageCobertura() {
     { q: '¿La instalación tiene costo?', a: 'No. La instalación es gratuita y el router WiFi se entrega en comodato por prestación de servicio.' },
     {
       q: '¿Newfix ofrece internet dedicado para empresas en estas zonas?',
-      a: 'Sí, se cotiza en todas las zonas listadas en esta página, según la dirección y el tipo de uso. Mirá la página de internet para empresas o escribinos por WhatsApp.',
+      a: 'Sí. El servicio dedicado para empresas llega a toda la Zona Sur del GBA, incluidas todas las zonas listadas en esta página, y se cotiza según la dirección y el tipo de uso. Mirá la página de internet para empresas o escribinos por WhatsApp.',
     },
   ];
   const jsonld = [
@@ -563,7 +563,7 @@ ${zonas.map(zonaSection).join('\n')}
       <h2>Internet dedicado para empresas en todas las zonas</h2>
     </div>
     <div class="prose fade-up">
-      <p>Si tenés un comercio, una PyME o una empresa, la conectividad empresarial (fibra simétrica con IP pública disponible, soporte prioritario y atención personalizada) se cotiza en todas las zonas listadas en esta página. Mandanos la dirección y el tipo de uso y analizamos tu caso.</p>
+      <p>Si tenés un comercio, una PyME o una empresa, la conectividad empresarial (fibra simétrica con IP pública disponible, soporte prioritario y atención personalizada) se cotiza en todas las zonas listadas en esta página, y el servicio dedicado para empresas llega a toda la Zona Sur del GBA. Mandanos la dirección y el tipo de uso y analizamos tu caso.</p>
       <p style="margin-top:20px;"><a href="/internet-empresas-florencio-varela/" class="btn-secondary">Ver internet para empresas →</a></p>
     </div>
   </div>
@@ -634,7 +634,7 @@ function llms() {
     .map((t) => `- Internet + DGO ${t.label} (${t.desc}): ${DATA.dgo.plans[t.key].map((p) => `${p.speed} ${p.price}`).join(' · ')}.`);
   return `# Newfix
 
-> Newfix es un proveedor local de internet por fibra óptica FTTH (fibra hasta el hogar) con oficina en Florencio Varela, Buenos Aires, Argentina. Brinda planes simétricos sin límite de datos para hogares, internet + TV (GigaredPlay y DGO) y soluciones para empresas e ISPs en Florencio Varela, Almirante Brown y Berazategui.
+> Newfix es un proveedor local de internet por fibra óptica FTTH (fibra hasta el hogar) con oficina en Florencio Varela, Buenos Aires, Argentina. Brinda planes simétricos sin límite de datos para hogares, internet + TV (GigaredPlay y DGO) y soluciones para empresas e ISPs en Florencio Varela y toda la Zona Sur del GBA (el internet para hogares llega a las zonas listadas abajo).
 
 ## Zonas de cobertura
 - Florencio Varela (barrios): ${cov.florencioVarela.join(', ')}.
@@ -656,6 +656,8 @@ ${dgo.join('\n')}
 
 ## Empresas e ISPs
 - Fibra óptica FTTH simétrica con IP pública, soporte prioritario y atención personalizada para comercios, PyMEs y empresas.
+- Servicio con SLA para empresas.
+- El servicio dedicado para empresas llega a toda la Zona Sur del GBA (por ejemplo Florencio Varela, Almirante Brown y Berazategui) y se cotiza según la dirección y el tipo de uso.
 - Soluciones inalámbricas y enlaces dedicados para ISPs y proveedores de la zona sur del Gran Buenos Aires.
 
 ## Contacto

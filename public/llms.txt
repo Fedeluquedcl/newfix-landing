@@ -1,6 +1,6 @@
 # Newfix
 
-> Newfix es un proveedor local de internet por fibra óptica FTTH (fibra hasta el hogar) con oficina en Florencio Varela, Buenos Aires, Argentina. Brinda planes simétricos sin límite de datos para hogares, internet + TV (GigaredPlay y DGO) y soluciones para empresas e ISPs en Florencio Varela, Almirante Brown y Berazategui.
+> Newfix es un proveedor local de internet por fibra óptica FTTH (fibra hasta el hogar) con oficina en Florencio Varela, Buenos Aires, Argentina. Brinda planes simétricos sin límite de datos para hogares, internet + TV (GigaredPlay y DGO) y soluciones para empresas e ISPs en Florencio Varela y toda la Zona Sur del GBA (el internet para hogares llega a las zonas listadas abajo).
 
 ## Zonas de cobertura
 - Florencio Varela (barrios): San Jorge 1 y 2, Villa Argentina, La Paloma, La Esperanza, Defensa, Las Casitas 1 y 2, Santa Rosa, Barrio Luján, La Colorada, Los Pilares, Alpino.
@@ -31,6 +31,8 @@
 
 ## Empresas e ISPs
 - Fibra óptica FTTH simétrica con IP pública, soporte prioritario y atención personalizada para comercios, PyMEs y empresas.
+- Servicio con SLA para empresas.
+- El servicio dedicado para empresas llega a toda la Zona Sur del GBA (por ejemplo Florencio Varela, Almirante Brown y Berazategui) y se cotiza según la dirección y el tipo de uso.
 - Soluciones inalámbricas y enlaces dedicados para ISPs y proveedores de la zona sur del Gran Buenos Aires.
 
 ## Contacto
