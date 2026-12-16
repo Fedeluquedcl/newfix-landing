@@ -391,7 +391,7 @@ function SpeedTest() {
   );
 }
 
-function DGOSection({ initialTab = 2 }: { initialTab?: number }) {
+function DGOSection({ initialTab = 4 }: { initialTab?: number }) {
   const [activeTab, setActiveTab] = useState(initialTab);
 
   const dgoTabs = DGO_TABS;
@@ -433,6 +433,11 @@ function DGOSection({ initialTab = 2 }: { initialTab?: number }) {
               }`}
             >
               {tab.label}
+              {i === 4 && (
+                <span className="ml-2 align-middle text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-amber-400 text-[#060d1f]">
+                  Más elegido
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -527,12 +532,6 @@ function DGOSection({ initialTab = 2 }: { initialTab?: number }) {
           ))}
         </div>
 
-        {activeTab === 4 && (
-          <p className="text-center text-amber-400/80 text-xs mt-4 flex items-center justify-center gap-1.5">
-            <span>⚠️</span>
-            <span>(*) Plan temporal, vigente únicamente durante el Mundial de Fútbol.</span>
-          </p>
-        )}
 
         {/* ── ADICIONALES ── */}
         <div className="max-w-5xl mx-auto mt-14">
@@ -1046,7 +1045,7 @@ function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activePlansTab, setActivePlansTab] = useState<'gigared' | 'internet' | 'dgo'>('dgo');
   const [scrollToDgo, setScrollToDgo] = useState(false);
-  const [dgoView, setDgoView] = useState({ tab: 2, key: 0 });
+  const [dgoView, setDgoView] = useState({ tab: 4, key: 0 });
 
   // Cartel de promo y quiz: activan la pestaña de planes y bajan a #planes
   const goToPlans = (tab: PlansTab, dgoTab?: number) => {

@@ -52,7 +52,7 @@ export const DGO_TABS = [
   { label: 'Plus',              desc: 'DSPORTS · 30 canales · 2 pantallas' },
   { label: 'Total',             desc: 'DSPORTS + Prime · 30 canales · 2 pantallas' },
   { label: 'Full',              desc: 'DSPORTS + Prime · 80 canales · 4 pantallas' },
-  { label: '⚽ Fútbol Total *', desc: 'DSPORTS + Prime + ESPN + TNT · 80 canales · 4 pantallas' },
+  { label: '⚽ Fútbol Total', desc: 'DSPORTS + Prime + ESPN + TNT · 80 canales · 4 pantallas' },
 ];
 
 export const DGO_PLANS: Record<number, PlanCard[]> = {

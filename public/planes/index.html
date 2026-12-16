@@ -201,6 +201,7 @@
       font-family: inherit;
     }
     .dgo-subtab:hover { border-color: rgba(249,115,22,.35); color: var(--text); }
+.badge-elegido { display:inline-block; margin-left:6px; padding:2px 8px; border-radius:9999px; background:#fbbf24; color:#060d1f; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; vertical-align:middle; }
     .dgo-subtab.active {
       background: rgba(249,115,22,.12);
       border-color: rgba(249,115,22,.45);
@@ -403,13 +404,12 @@
       <div class="dgo-subtabs fade-up" role="tablist" aria-label="Planes DGO">
         <button class="dgo-subtab" data-dgo="lite">Lite</button>
         <button class="dgo-subtab" data-dgo="plus">Plus</button>
-        <button class="dgo-subtab active" data-dgo="total">Total</button>
+        <button class="dgo-subtab" data-dgo="total">Total</button>
         <button class="dgo-subtab" data-dgo="full">Full</button>
-        <button class="dgo-subtab" data-dgo="futbol">⚽ Fútbol Total</button>
+        <button class="dgo-subtab active" data-dgo="futbol">⚽ Fútbol Total <span class="badge-elegido">Más elegido</span></button>
       </div>
-      <p class="dgo-desc" id="dgo-desc-text">DSports · 30 canales · 2 pantallas</p>
+      <p class="dgo-desc" id="dgo-desc-text">DSports + ESPN + TNT · 80 canales · 4 pantallas</p>
       <div id="render-dgo"></div>
-      <p class="dgo-note" id="dgo-note">⚠️ Plan temporal, vigente únicamente durante el Mundial de Fútbol.</p>
 
       <!-- Opcionales DGO -->
       <div style="margin-top:48px;" class="fade-up">
@@ -490,7 +490,6 @@
         </tbody>
       </table>
     </div>
-    <p class="plans-note" style="margin-top:16px;">(*) Plan Fútbol Total DGO es temporal, vigente únicamente durante el Mundial de Fútbol.</p>
   </div>
 </section>
 
@@ -641,21 +640,19 @@ document.addEventListener('DOMContentLoaded', function() {
     'Hola Newfix 👋 Quiero consultar cobertura para el plan de internet ', 'click_plan_internet');
 
   // ── Render DGO ────────────────────────────────────────────────────
-  var currentDgoTab = 'total';
+  var currentDgoTab = 'futbol';
 
   function renderDgo(tabKey) {
     currentDgoTab = tabKey;
     var tab = NEWFIX_DATA.dgo.tabs.filter(function(t) { return t.key === tabKey; })[0];
     document.getElementById('dgo-desc-text').textContent = tab ? tab.desc : '';
-    var note = document.getElementById('dgo-note');
-    note.classList.toggle('visible', tabKey === 'futbol');
     renderPlanCards('render-dgo', NEWFIX_DATA.dgo.plans[tabKey],
       'Hola Newfix 👋 Quiero consultar cobertura para el plan de ' + (tab ? tab.label : tabKey) + ' ',
       'click_plan_dgo');
     // track category view
     newfix_trackEvent('view_dgo_tab', tabKey);
   }
-  renderDgo('total');
+  renderDgo('futbol');
 
   // DGO add-ons
   (function() {
@@ -709,7 +706,7 @@ document.addEventListener('DOMContentLoaded', function() {
       { label: 'Internet + DGO Plus',           internet: YES, tv: 'DSports',      dgo: YES, gr: NO,  futbol: NO,  price: pBy(d.plans.plus) },
       { label: 'Internet + DGO Total',          internet: YES, tv: 'DSports',      dgo: YES, gr: NO,  futbol: NO,  price: pBy(d.plans.total) },
       { label: 'Internet + DGO Full',           internet: YES, tv: '+80 canales',  dgo: YES, gr: NO,  futbol: NO,  price: pBy(d.plans.full) },
-      { label: 'Internet + DGO Fútbol Total *', internet: YES, tv: 'ESPN + TNT',   dgo: YES, gr: NO,  futbol: YES, price: pBy(d.plans.futbol) },
+      { label: 'Internet + DGO Fútbol Total', internet: YES, tv: 'ESPN + TNT',   dgo: YES, gr: NO,  futbol: YES, price: pBy(d.plans.futbol) },
       { label: 'Internet + GigaRed Play',       internet: YES, tv: '+80 canales',  dgo: NO,  gr: YES, futbol: NO,  price: pBy(p.tv) },
       { label: 'Internet + GigaRed + Fútbol',   internet: YES, tv: 'ESPN + TNT',   dgo: NO,  gr: YES, futbol: YES, price: pBy(p.tvFutbol) },
     ];

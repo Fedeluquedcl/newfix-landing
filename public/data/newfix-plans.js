@@ -200,10 +200,9 @@ var NEWFIX_DATA = {
     tabs: [
       { key: 'lite',   label: 'Lite',             desc: '30 canales · 2 pantallas' },
       { key: 'plus',   label: 'Plus',             desc: 'DSports · 30 canales · 2 pantallas' },
-      { key: 'total',  label: 'Total',            desc: 'DSports · 30 canales · 2 pantallas', defaultTab: true },
+      { key: 'total',  label: 'Total',            desc: 'DSports · 30 canales · 2 pantallas' },
       { key: 'full',   label: 'Full',             desc: 'DSports · 80 canales · 4 pantallas' },
-      { key: 'futbol', label: '⚽ Fútbol Total',  desc: 'DSports + ESPN + TNT · 80 canales · 4 pantallas',
-        note: 'Plan temporal, vigente únicamente durante el Mundial de Fútbol.' },
+      { key: 'futbol', label: '⚽ Fútbol Total',  desc: 'DSports + ESPN + TNT · 80 canales · 4 pantallas', defaultTab: true, mostChosen: true },
     ],
     plans: {
       lite: [

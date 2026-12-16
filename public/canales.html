@@ -101,6 +101,7 @@
     @media (max-width: 600px) { .page-title h1 { font-size: 1.75rem; } .channel { width: 76px; } }
     .plan-nav { display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; margin-bottom:2rem; }
     .plan-btn { padding:0.5rem 1.25rem; border-radius:9999px; font-size:0.8rem; font-weight:600; cursor:pointer; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.5); transition:all 0.2s; white-space:nowrap; }
+    .badge-elegido { display:inline-block; margin-left:6px; padding:2px 8px; border-radius:9999px; background:#fbbf24; color:#060d1f; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; vertical-align:middle; }
     .plan-btn.active { background:linear-gradient(to right,#06b6d4,#2563eb); border-color:transparent; color:#fff; }
     .plan-note { display:inline-flex; align-items:center; gap:0.4rem; background:rgba(34,211,238,0.1); border:1px solid rgba(34,211,238,0.25); color:#67e8f9; font-size:0.72rem; font-weight:600; padding:0.3rem 0.75rem; border-radius:9999px; margin-bottom:1.5rem; }
     .adds-badge { display:inline-block; background:rgba(250,204,21,0.15); border:1px solid rgba(250,204,21,0.3); color:#fbbf24; font-size:0.65rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:4px; margin-left:0.4rem; vertical-align:middle; }
@@ -136,9 +137,9 @@
       <div class="plan-nav">
         <button class="plan-btn" id="plan-btn-lite"    onclick="switchDGOPlan('lite')">Lite</button>
         <button class="plan-btn" id="plan-btn-plus"    onclick="switchDGOPlan('plus')">Plus</button>
-        <button class="plan-btn active" id="plan-btn-total"   onclick="switchDGOPlan('total')">Total</button>
+        <button class="plan-btn" id="plan-btn-total"   onclick="switchDGOPlan('total')">Total</button>
         <button class="plan-btn" id="plan-btn-full"    onclick="switchDGOPlan('full')">Full</button>
-        <button class="plan-btn" id="plan-btn-futbol"  onclick="switchDGOPlan('futbol')">⚽ Fútbol Total *</button>
+        <button class="plan-btn" id="plan-btn-futbol"  onclick="switchDGOPlan('futbol')">⚽ Fútbol Total <span class="badge-elegido">Más elegido</span></button>
       </div>
       <div style="text-align:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0.5rem;">
         <span class="plan-note" id="dgo-plan-note">DSPORTS · 30 canales · 2 pantallas</span>
@@ -475,7 +476,7 @@
     plus:   'DSPORTS · 30 canales · 2 pantallas',
     total:  'DSPORTS · 30 canales · 2 pantallas',
     full:   'DSPORTS · 80 canales · 4 pantallas',
-    futbol: '⚽ Full + DSports + ESPN Premium + TNT Sports · ⚠️ Plan temporal vigente durante el Mundial'
+    futbol: '⚽ Full + DSports + ESPN Premium + TNT Sports'
   };
 
   function switchDGOPlan(plan) {
@@ -505,7 +506,7 @@
   if (window.location.hash === '#gigared') {
     switchTab('gigared');
   } else {
-    switchDGOPlan('total');
+    switchDGOPlan('futbol');
   }
   </script>
 </body>
