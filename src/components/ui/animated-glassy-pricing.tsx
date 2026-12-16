@@ -130,6 +130,7 @@ export interface NewFixPlanProps {
   buttonHref?: string;
   isPopular?: boolean;
   popularLabel?: string;
+  promoLabel?: string;  // etiqueta de promo (arriba a la izquierda)
   buttonVariant?: 'primary' | 'secondary';
 }
 
@@ -137,7 +138,7 @@ export interface NewFixPlanProps {
 export const NewFixPricingCard = ({
   planName, description, speed, price, priceNote,
   features, buttonText, buttonHref = '#contacto',
-  isPopular = false, popularLabel = 'TOP',
+  isPopular = false, popularLabel = 'TOP', promoLabel,
   buttonVariant = 'primary',
 }: NewFixPlanProps) => {
   const cardClass = [
@@ -157,6 +158,11 @@ export const NewFixPricingCard = ({
 
   return (
     <div className={cardClass}>
+      {promoLabel && (
+        <div className="absolute -top-4 left-4 px-3 py-1 text-xs font-bold rounded-full bg-gradient-to-r from-amber-500 to-red-500 text-white shadow-lg">
+          {promoLabel}
+        </div>
+      )}
       {isPopular && (
         <div className="absolute -top-4 right-4 px-4 py-1 text-xs font-bold rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white uppercase tracking-wide shadow-lg">
           {popularLabel}
