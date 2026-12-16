@@ -1,0 +1,79 @@
+# Newfix
+
+> Newfix es un proveedor local de internet por fibra óptica FTTH (fibra hasta el hogar) con oficina en Florencio Varela, Buenos Aires, Argentina. Brinda planes simétricos sin límite de datos para hogares, internet + TV (GigaredPlay y DGO) y soluciones para empresas e ISPs en Florencio Varela, Almirante Brown y Berazategui.
+
+## Zonas de cobertura
+- Florencio Varela (barrios): San Jorge 1 y 2, Villa Argentina, La Paloma, La Esperanza, Defensa, Las Casitas 1 y 2, Santa Rosa, Barrio Luján, La Colorada, Los Pilares, Alpino.
+- Almirante Brown (barrios): Barrio Luján, Santa Inés, La 160.
+- Berazategui: El Pato.
+- Localidades con página propia: Florencio Varela, La Capilla, Ingeniero Allan, Bosques, Zeballos, Villa Vatteone, Santa Rosa, Gobernador Costa, Villa Brown, Don Orione, El Pato, Almirante Brown, Berazategui.
+- La cobertura se confirma por dirección exacta, por WhatsApp.
+
+## Planes de internet (hogar)
+- Family: 300 Mbps simétricos, $24.999/mes con IVA ($20.660 sin impuestos), router Dual Band.
+- Fibra 500 Megas: 500 Mbps simétricos, $28.999/mes con IVA ($23.967 sin impuestos), router Dual Band.
+- Fibra 800 Mbps: 800 Mbps simétricos, $35.999/mes con IVA ($29.751 sin impuestos), router WiFi 6 (XGPON).
+- Todos los planes: velocidad simétrica, sin límite de datos, router WiFi en comodato e instalación gratuita.
+
+## Internet + TV GigaredPlay
+- Internet + TV 300 Mbps: 300 Mbps simétricos, $32.999/mes con IVA ($27.273 sin impuestos), router Dual Band, incluye GigaredPlay.
+- Internet + TV 500 Mbps: 500 Mbps simétricos, $39.999/mes con IVA ($33.057 sin impuestos), router Dual Band, incluye GigaredPlay.
+- Internet + TV 800 Mbps: 800 Mbps simétricos, $47.999/mes con IVA ($39.669 sin impuestos), router WiFi 6 (XGPON), incluye GigaredPlay.
+- Internet + TV + Fútbol 300 Mbps: 300 Mbps simétricos, $54.999/mes con IVA ($45.454 sin impuestos), router Dual Band, incluye GigaredPlay + Pack Fútbol.
+- Internet + TV + Fútbol 500 Mbps: 500 Mbps simétricos, $61.999/mes con IVA ($51.239 sin impuestos), router Dual Band, incluye GigaredPlay + Pack Fútbol.
+- Internet + TV + Fútbol 800 Mbps: 800 Mbps simétricos, $69.999/mes con IVA ($57.851 sin impuestos), router WiFi 6 (XGPON), incluye GigaredPlay + Pack Fútbol.
+
+## Internet + DGO
+- Internet + DGO Lite (30 canales · 2 pantallas): 300 Mbps $30.999 · 500 Mbps $34.999 · 800 Mbps $41.999.
+- Internet + DGO Plus (DSports · 30 canales · 2 pantallas): 300 Mbps $43.881 · 500 Mbps $47.881 · 800 Mbps $54.881.
+- Internet + DGO Total (DSports · 30 canales · 2 pantallas): 300 Mbps $50.881 · 500 Mbps $55.881 · 800 Mbps $62.881.
+- Internet + DGO Full (DSports · 80 canales · 4 pantallas): 300 Mbps $55.299 · 500 Mbps $59.299 · 800 Mbps $66.299.
+
+## Empresas e ISPs
+- Fibra óptica FTTH simétrica con IP pública, soporte prioritario y atención personalizada para comercios, PyMEs y empresas.
+- Soluciones inalámbricas y enlaces dedicados para ISPs y proveedores de la zona sur del Gran Buenos Aires.
+
+## Contacto
+- WhatsApp: +54 9 11 2324-1875 (https://wa.me/5491123241875)
+- Email: contacto@newfix.net
+- Oficina: C550 N829, Florencio Varela, Buenos Aires
+- Atención por WhatsApp: lunes a viernes de 9 a 17 hs, sábados de 9 a 13 hs.
+- Oficina: lunes a viernes de 9 a 13 y de 14 a 16 hs, sábados de 9 a 13 hs.
+- Portal de clientes: https://clientes.newfix.net/
+
+## Páginas principales
+- Inicio: https://newfix.net/
+- Planes de internet y TV: https://newfix.net/planes/
+- Zonas de cobertura: https://newfix.net/cobertura/
+- Internet por fibra óptica en Florencio Varela: https://newfix.net/internet-florencio-varela/
+- Internet + TV en Florencio Varela: https://newfix.net/internet-tv-florencio-varela/
+- Internet para empresas en Florencio Varela: https://newfix.net/internet-empresas-florencio-varela/
+- Grilla de canales: https://newfix.net/canales.html
+
+## Páginas por localidad
+- Internet por fibra óptica en Florencio Varela: https://newfix.net/internet-florencio-varela/
+- Internet dedicado para empresas en Florencio Varela: https://newfix.net/internet-empresas-florencio-varela/
+- Internet por fibra óptica en La Capilla: https://newfix.net/internet-la-capilla/
+- Internet dedicado para empresas en La Capilla: https://newfix.net/internet-dedicado-la-capilla/
+- Internet por fibra óptica en Ingeniero Allan: https://newfix.net/internet-ingeniero-allan/
+- Internet dedicado para empresas en Ingeniero Allan: https://newfix.net/internet-dedicado-ingeniero-allan/
+- Internet por fibra óptica en Bosques: https://newfix.net/internet-bosques/
+- Internet dedicado para empresas en Bosques: https://newfix.net/internet-dedicado-bosques/
+- Internet por fibra óptica en Zeballos: https://newfix.net/internet-zeballos/
+- Internet dedicado para empresas en Zeballos: https://newfix.net/internet-dedicado-zeballos/
+- Internet por fibra óptica en Villa Vatteone: https://newfix.net/internet-villa-vatteone/
+- Internet dedicado para empresas en Villa Vatteone: https://newfix.net/internet-dedicado-villa-vatteone/
+- Internet por fibra óptica en Santa Rosa: https://newfix.net/internet-santa-rosa/
+- Internet dedicado para empresas en Santa Rosa: https://newfix.net/internet-dedicado-santa-rosa/
+- Internet por fibra óptica en Gobernador Costa: https://newfix.net/internet-gobernador-costa/
+- Internet dedicado para empresas en Gobernador Costa: https://newfix.net/internet-dedicado-gobernador-costa/
+- Internet por fibra óptica en Villa Brown: https://newfix.net/internet-villa-brown/
+- Internet dedicado para empresas en Villa Brown: https://newfix.net/internet-dedicado-villa-brown/
+- Internet por fibra óptica en Don Orione: https://newfix.net/internet-don-orione/
+- Internet dedicado para empresas en Don Orione: https://newfix.net/internet-dedicado-don-orione/
+- Internet por fibra óptica en El Pato: https://newfix.net/internet-el-pato/
+- Internet dedicado para empresas en El Pato: https://newfix.net/internet-dedicado-el-pato/
+- Internet por fibra óptica en Almirante Brown: https://newfix.net/internet-almirante-brown/
+- Internet dedicado para empresas en Almirante Brown: https://newfix.net/internet-dedicado-almirante-brown/
+- Internet por fibra óptica en Berazategui: https://newfix.net/internet-berazategui/
+- Internet dedicado para empresas en Berazategui: https://newfix.net/internet-dedicado-berazategui/
