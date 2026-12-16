@@ -691,7 +691,7 @@ function DGOSection() {
                   href={`https://wa.me/5491123241875?text=Hola!%20Quiero%20agregar%20${encodeURIComponent(addon.name)}%20a%20mi%20plan%20DGO`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 text-cyan-400 hover:text-cyan-300 text-xs font-semibold transition-colors"
+                  className="mt-3 inline-block py-2 text-cyan-400 hover:text-cyan-300 text-xs font-semibold transition-colors"
                 >
                   Consultar →
                 </a>
@@ -1107,7 +1107,7 @@ const ChristmasHeroSection = () => (
           Internet por fibra óptica en Florencio Varela
         </h1>
         <p className="text-xl md:text-2xl text-white/70 mb-2">
-          Conexión simétrica desde 300 Mbps
+          Conexión simétrica desde 300 Mbps
         </p>
         <p className="text-base md:text-lg text-white/50 mb-10">
           Florencio Varela · Almirante Brown · Berazategui
@@ -1146,6 +1146,24 @@ function App() {
   useScrollAnimation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activePlansTab, setActivePlansTab] = useState<'gigared' | 'internet' | 'dgo'>('dgo');
+  const [scrollToDgo, setScrollToDgo] = useState(false);
+
+  // #dgo solo existe con la pestaña DGO activa: la activamos y hacemos scroll cuando ya está renderizada
+  // (el efecto corre después de que React montó la sección)
+  useEffect(() => {
+    if (!scrollToDgo || activePlansTab !== 'dgo') return;
+    document.getElementById('dgo')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', '#dgo');
+    setScrollToDgo(false);
+  }, [scrollToDgo, activePlansTab]);
+
+  const handleNavClick = (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setIsMenuOpen(false);
+    if (href !== '#dgo') return;
+    e.preventDefault();
+    setActivePlansTab('dgo');
+    setScrollToDgo(true);
+  };
 
   const navLinks = [
     ['#', 'Inicio'],
@@ -1173,7 +1191,7 @@ function App() {
             )}
             <div className="hidden md:flex items-center space-x-8">
               {navLinks.map(([href, label]) => (
-                <a key={label} href={href} className="text-white/70 hover:text-cyan-400 transition-colors text-sm font-medium">{label}</a>
+                <a key={label} href={href} className="text-white/70 hover:text-cyan-400 transition-colors text-sm font-medium" onClick={handleNavClick(href)}>{label}</a>
               ))}
               <a href="https://clientes.newfix.net/" target="_blank" rel="noopener noreferrer"
                 className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-cyan-400 hover:to-blue-500 transition-all">
@@ -1183,22 +1201,22 @@ function App() {
             {/* Móvil: Portal Cliente + hamburguesa */}
             <div className="md:hidden flex items-center gap-3">
               <a href="https://clientes.newfix.net/" target="_blank" rel="noopener noreferrer"
-                className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">
+                className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-3 py-2 rounded-lg text-xs font-semibold">
                 Portal Cliente
               </a>
-              <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 -m-2" aria-label="Menú" aria-expanded={isMenuOpen}>
                 {isMenuOpen ? <X className="h-6 w-6 text-white/70" /> : <Menu className="h-6 w-6 text-white/70" />}
               </button>
             </div>
           </div>
           {isMenuOpen && (
             <div className="md:hidden mt-4 pb-4 border-t border-white/10 pt-4">
-              <div className="flex flex-col space-y-4">
+              <div className="flex flex-col -my-2">
                 {navLinks.map(([href, label]) => (
-                  <a key={label} href={href} className="text-white/70 hover:text-cyan-400 transition-colors" onClick={() => setIsMenuOpen(false)}>{label}</a>
+                  <a key={label} href={href} className="py-2 text-white/70 hover:text-cyan-400 transition-colors" onClick={handleNavClick(href)}>{label}</a>
                 ))}
                 <a href="https://clientes.newfix.net/" target="_blank" rel="noopener noreferrer"
-                  className="text-white/70 hover:text-cyan-400 transition-colors" onClick={() => setIsMenuOpen(false)}>Portal Cliente</a>
+                  className="py-2 text-white/70 hover:text-cyan-400 transition-colors" onClick={() => setIsMenuOpen(false)}>Portal Cliente</a>
               </div>
             </div>
           )}
@@ -1213,7 +1231,7 @@ function App() {
             <div className="container mx-auto px-6 text-center">
               <p className="text-2xl md:text-4xl font-bold text-white/90 tracking-wide mb-3">NEWFIX Fibra</p>
               <h1 className="text-[2rem] leading-tight sm:text-5xl md:text-6xl font-bold text-white mb-4 max-w-4xl mx-auto text-balance">Internet por fibra óptica en Florencio Varela</h1>
-              <p className="text-xl md:text-2xl text-white/70 mb-2">Conexión simétrica desde 300 Mbps</p>
+              <p className="text-xl md:text-2xl text-white/70 mb-2">Conexión simétrica desde 300 Mbps</p>
               <p className="text-base md:text-lg text-white/50 mb-10">Florencio Varela · Almirante Brown · Berazategui</p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a href="#planes" className="btn-shine inline-block bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-10 py-4 rounded-full font-semibold hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 shadow-lg hover:shadow-cyan-500/50 transform hover:scale-105">
@@ -1231,7 +1249,7 @@ function App() {
       {/* ── PLANES (toggle) ── */}
       <section id="planes" className="pt-20 pb-0 bg-[#060d1f]">
         <div className="container mx-auto px-6">
-          <div className="flex justify-center mb-4">
+          <div className="flex justify-center pb-4">
             <div className="inline-flex rounded-2xl bg-white/5 border border-white/10 p-1.5 gap-1 flex-wrap justify-center">
               <button
                 onClick={() => setActivePlansTab('gigared')}
@@ -1692,8 +1710,8 @@ function App() {
               alt="NewFix Logo" className="h-12 w-auto opacity-80"
             />
             <p className="text-white/40 text-sm">&copy; {new Date().getFullYear()} NewFix. Todos los derechos reservados.</p>
-            <img src="http://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal AFIP" className="w-16 opacity-60" />
-            <p className="text-white/20 text-xs">Desarrollado por <a href="https://velkora.ar" target="_blank" rel="noopener noreferrer" className="hover:text-white/50 transition-colors">velkora.ar</a></p>
+            <img src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal AFIP" className="w-16 opacity-60" />
+            <p className="text-white/40 text-xs">Desarrollado por <a href="https://velkora.ar" target="_blank" rel="noopener noreferrer" className="hover:text-white/50 transition-colors">velkora.ar</a></p>
           </div>
         </div>
       </footer>

@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Las anclas del menú no quedan tapadas por el navbar fijo */
+html {
+  scroll-padding-top: 64px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @layer utilities {
   @keyframes fade-in {
     from {
