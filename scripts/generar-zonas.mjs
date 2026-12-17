@@ -117,10 +117,15 @@ function head({ title, description, canonical, ogTitle, ogDescription, jsonld })
   <meta property="og:url" content="${canonical}" />
   <meta property="og:title" content="${esc(ogTitle || title)}" />
   <meta property="og:description" content="${esc(ogDescription || description)}" />
-  <meta property="og:image" content="${SITE}/newfix-logo.webp" />
+  <meta property="og:image" content="https://newfix.net/og-newfix.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Newfix: internet por fibra óptica en Florencio Varela" />
   <meta property="og:site_name" content="Newfix" />
   <meta property="og:locale" content="es_AR" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://newfix.net/og-newfix.jpg" />
 
 ${ldJson({ '@context': 'https://schema.org', '@graph': jsonld })}
 
