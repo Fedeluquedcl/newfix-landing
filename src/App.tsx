@@ -4,6 +4,7 @@ import { NewFixPricingSection } from '@/components/ui/animated-glassy-pricing';
 import zonasData from './data/zonas.json';
 import { HOGAR_PLANS, DGO_TABS, DGO_PLANS, GIGARED_PLANS } from './data/planes';
 import PromoBanner, { isPromoOn, PROMO_TAG } from './components/PromoBanner';
+import HolidayCountdown from './components/HolidayCountdown';
 import PlanQuiz, { type PlansTab } from './components/PlanQuiz';
 
 // Páginas estáticas por localidad (generadas por scripts/generar-zonas.mjs)
@@ -1024,11 +1025,18 @@ const ChristmasHeroSection = () => (
             Consultar Cobertura
           </a>
         </div>
+        {/* Reloj de fiestas — escritorio: debajo de los botones */}
+        <div className="hidden md:block mt-8"><HolidayCountdown /></div>
       </div>
 
       {/* Árbol — celular: debajo de los botones */}
       <div className="md:hidden mt-10 flex justify-center px-8 w-full" aria-hidden="true">
         <ChristmasTree className="w-64 max-w-full" links={XMAS_LINKS_MOBILE} />
+      </div>
+
+      {/* Reloj de fiestas — celular: hueco debajo del árbol, a la derecha de las fibras */}
+      <div className="md:hidden mt-6 w-full flex justify-end pl-[42%] pr-4">
+        <HolidayCountdown />
       </div>
     </div>
   </section>
