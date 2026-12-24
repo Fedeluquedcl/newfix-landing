@@ -1628,6 +1628,7 @@ function App() {
               alt="NewFix Logo" className="h-12 w-auto opacity-80"
             />
             <p className="text-white/40 text-sm">&copy; {new Date().getFullYear()} NewFix. Todos los derechos reservados.</p>
+            <p className="text-white/40 text-xs leading-relaxed max-w-md text-center">Proveedor de Internet registrado en ENACOM (Res. 1784/2017) · Sistema Autónomo AS269943 (LACNIC)<br />Precios finales con IVA incluido</p>
             <img src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal AFIP" className="w-16 opacity-60" />
             <p className="text-white/40 text-xs">Desarrollado por <a href="https://velkora.ar" target="_blank" rel="noopener noreferrer" className="hover:text-white/50 transition-colors">velkora.ar</a></p>
           </div>

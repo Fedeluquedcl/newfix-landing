@@ -666,6 +666,7 @@ footer {
 }
 footer .footer-logo { margin: 0 auto 12px; height: 46px; width: auto; opacity: .8; }
 footer .footer-copy { color: var(--text-faint); font-size: 13px; margin-bottom: 12px; }
+footer .footer-legal { color: var(--text-faint); font-size: 12px; line-height: 1.6; max-width: 34rem; margin: -4px auto 12px; }
 footer .footer-afip { width: 60px; margin: 0 auto 12px; opacity: .55; }
 footer .footer-dev { font-size: 11px; color: rgba(255,255,255,.14); }
 footer .footer-dev a:hover { color: rgba(255,255,255,.5); }
