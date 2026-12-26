@@ -1623,6 +1623,12 @@ function App() {
                 ))}
               </ul>
             </nav>
+            <nav aria-label="Información legal" className="max-w-3xl">
+              <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+                <li><a href="/terminos" className="text-white/70 hover:text-cyan-400 transition-colors">Términos y Condiciones</a></li>
+                <li><a href="/privacidad" className="text-white/70 hover:text-cyan-400 transition-colors">Política de Privacidad</a></li>
+              </ul>
+            </nav>
             <img
               src="/newfix-logo.webp"
               alt="NewFix Logo" className="h-12 w-auto opacity-80"

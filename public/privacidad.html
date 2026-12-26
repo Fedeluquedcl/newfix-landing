@@ -38,6 +38,7 @@ nav a{display:flex;align-items:baseline;padding:11px 0;gap:12px;font-size:.95rem
 nav a:hover,nav a[href="#eliminacion"]{color:var(--blue);text-decoration:underline}
 nav span{font-size:.74rem;font-weight:600;color:#52748e;font-variant-numeric:tabular-nums}
 article h2{font-size:clamp(1.52rem,2.6vw,1.94rem);line-height:1.2;letter-spacing:-.033em;margin-bottom:19px}
+article h3{font-size:1.12rem;line-height:1.35;letter-spacing:-.02em;margin:22px 0 10px}
 section+section{margin-top:35px;border-top:1px solid var(--line);padding-top:34px}
 article p+p,article ul,article ol,article ul+p,article ol+p{margin-top:14px}
 ul,ol{padding-left:1.38rem}
@@ -46,6 +47,9 @@ li+li{margin-top:10px}
 li::marker{color:var(--blue);font-weight:750}
 #eliminacion{background:#edf8ff;border:1px solid #bbdff3;border-radius:18px;padding:clamp(21px,3vw,34px);scroll-margin-top:8px}
 #eliminacion:target{border-color:#0284c4}
+#tiktok{background:#f7fbfe;border:1px solid #d6e2eb;border-radius:18px;padding:clamp(21px,3vw,34px);scroll-margin-top:8px}
+#tiktok:target{border-color:#0284c4}
+#tiktok .kicker{color:#006699;margin-bottom:11px}
 #eliminacion .kicker{color:#006699;margin-bottom:11px}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:9px;background:#005e91;color:#fff;text-decoration:none;padding:13px 21px;font-weight:650;line-height:1.35;margin:22px 0 17px;font-size:1rem}
 .cta:hover{background:#074367}
@@ -56,7 +60,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 footer a{font-weight:600}
 @media(max-width:940px){.layout{grid-template-columns:1fr;gap:37px}.wrap{max-width:735px}nav{position:static}nav .links{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.fiber{opacity:.36;right:-13%;width:70%}.intro{max-width:650px}}
 @media(max-width:565px){body{font-size:1rem}.top{padding-block:10px}.top a{font-size:.84rem;gap:6px}.logo{width:137px}.layout{gap:31px}nav .links{grid-template-columns:1fr}nav a{padding-block:9px}nav h2{margin-bottom:8px}.fiber{width:98%;bottom:-8%;right:-33%;opacity:.28}.cta{width:100%}.meta{font-size:.8rem}#eliminacion{margin-inline:-5px}.kicker{font-size:.73rem}section+section{margin-top:28px;padding-top:27px}footer .wrap{display:block}footer a{display:inline-block;margin-top:12px}}
-@media print{body{color:#121c27;font-size:10.5pt}.top,nav,.fiber,.cta,footer a,.skip{display:none}.wrap{width:100%}header,footer,#eliminacion{background:none;color:black}.intro,.layout,footer{display:block;padding:10pt 0}h1,.kicker,.lede,.meta{color:#111}h1{font-size:25pt}.lede{max-width:none}article h2{font-size:15pt;break-after:avoid}li,p{orphans:3;widows:3}#eliminacion{break-inside:avoid}section+section{margin-top:14pt;padding-top:14pt}}
+@media print{body{color:#121c27;font-size:10.5pt}.top,nav,.fiber,.cta,footer a,.skip{display:none}.wrap{width:100%}header,footer,#eliminacion{background:none;color:black}.intro,.layout,footer{display:block;padding:10pt 0}h1,.kicker,.lede,.meta{color:#111}h1{font-size:25pt}.lede{max-width:none}article h2{font-size:15pt;break-after:avoid}li,p{orphans:3;widows:3}#eliminacion,#tiktok{break-inside:avoid}section+section{margin-top:14pt;padding-top:14pt}}
 </style>
 </head>
 <body id="arriba">
@@ -88,6 +92,7 @@ footer a{font-weight:600}
       <a href="#uso"><span>03</span>Uso y conservación</a>
       <a href="#eliminacion"><span>04</span>Cómo eliminar tus datos</a>
       <a href="#derechos"><span>05</span>Tus derechos y plazos</a>
+      <a href="#tiktok"><span>06</span>Integración con TikTok</a>
     </div>
   </nav>
   <article aria-label="Política de privacidad de Newfix">
@@ -133,8 +138,27 @@ footer a{font-weight:600}
       </ul>
       <p>Si no recibís respuesta en el plazo aplicable o te deniegan el ejercicio de tus derechos, podés <a href="https://www.argentina.gob.ar/servicio/denunciar-incumplimientos-de-la-ley-de-proteccion-de-datos-personales">presentar una denuncia ante la Agencia de Acceso a la Información Pública</a>.</p>
     </section>
+    <section id="tiktok" aria-labelledby="titulo-tiktok">
+      <p class="kicker">TikTok API y Content Posting API</p>
+      <h2 id="titulo-tiktok">Integración con TikTok</h2>
+      <p><strong>Newfix Servicios S.R.L.</strong> (CUIT 30-71958179-6), titular del sitio <a href="https://newfix.net">https://newfix.net</a>, usa la API de TikTok y la Content Posting API v2 para gestionar y publicar contenido autorizado en las cuentas propias de NEWFIX.</p>
+      <h3>Datos y permisos de OAuth</h3>
+      <p>Cuando una cuenta de TikTok autoriza esta integración, NEWFIX solicita únicamente estos permisos:</p>
+      <ul>
+        <li><strong>user.info.basic.</strong> Información básica de la cuenta autorizada, como el identificador, el nombre visible y la foto de perfil, para confirmar qué cuenta quedó conectada.</li>
+        <li><strong>video.upload.</strong> Carga de videos a esa cuenta autorizada.</li>
+        <li><strong>video.publish.</strong> Publicación de videos únicamente en las cuentas propias de NEWFIX que hayan otorgado la autorización.</li>
+      </ul>
+      <p>La integración no publica en cuentas de terceros ni en cuentas que NEWFIX no haya autorizado. No pedimos acceso a mensajes privados, contactos ni a otras cuentas distintas de las propias autorizadas.</p>
+      <h3>Uso exclusivo y no divulgación</h3>
+      <p>Usamos estos datos y permisos de forma exclusiva para la gestión y publicación de contenido autorizado de NEWFIX. No vendemos ni compartimos con terceros los datos obtenidos a través de TikTok.</p>
+      <h3>Tokens, revocación y eliminación de datos</h3>
+      <p>Los tokens de acceso se almacenan de forma segura y se usan solo para operar la integración autorizada. Podés revocar los permisos desde la configuración de tu cuenta de TikTok, en las aplicaciones y sitios autorizados, o contactando a NEWFIX en <a href="mailto:contacto@newfix.net">contacto@newfix.net</a>.</p>
+      <p>Para pedir la eliminación de los datos asociados a esta integración, escribinos a <a href="mailto:contacto@newfix.net">contacto@newfix.net</a> con el asunto <strong>Eliminación de datos de TikTok</strong> e indicá el usuario de la cuenta autorizada. También podés acercarte a nuestra oficina en calle 550 N.º 829, CP 1888, Florencio Varela, provincia de Buenos Aires, Argentina. Te informaremos el resultado por correo. El pedido abarca los datos que administra NEWFIX y no borra tu cuenta de TikTok ni las copias que conserve esa plataforma.</p>
+      <p>TikTok trata los datos de su plataforma de acuerdo con su <a href="https://www.tiktok.com/legal/page/row/privacy-policy/es">política de privacidad</a>.</p>
+    </section>
   </article>
 </main>
-<footer><div class="wrap small"><p><strong>Federico Gastón Luque (Newfix)</strong><br>Florencio Varela (CP 1888), Buenos Aires, Argentina<br>Proveedor de Internet registrado en ENACOM (Res. 1784/2017) · Sistema Autónomo AS269943 (LACNIC)</p><a href="#arriba">Volver arriba ↑</a></div></footer>
+<footer><div class="wrap small"><p><strong>Federico Gastón Luque (Newfix)</strong><br>Florencio Varela (CP 1888), Buenos Aires, Argentina<br>Proveedor de Internet registrado en ENACOM (Res. 1784/2017) · Sistema Autónomo AS269943 (LACNIC)</p><a href="/terminos">Términos y Condiciones</a> · <a href="#arriba">Volver arriba ↑</a></div></footer>
 </body>
 </html>
