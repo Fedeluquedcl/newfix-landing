@@ -777,6 +777,8 @@ footer .footer-nav ul { display: flex; flex-wrap: wrap; justify-content: center;
 footer .footer-nav a { color: var(--text-muted); font-size: 13px; }
 footer .footer-nav a:hover { color: var(--cyan); }
 footer .footer-contact { color: var(--text-faint); font-size: 12px; margin-bottom: 14px; line-height: 1.7; }
+footer .footer-tiktok { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+footer .footer-tiktok svg { flex-shrink: 0; }
 
 @media (max-width: 640px) {
   .zone-table { grid-template-columns: 1fr; }
