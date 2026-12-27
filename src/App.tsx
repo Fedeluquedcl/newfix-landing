@@ -1644,9 +1644,12 @@ function App() {
               src="/newfix-logo.webp"
               alt="NewFix Logo" className="h-12 w-auto opacity-80"
             />
+            <a href="/baja" className="text-white/70 text-sm font-semibold underline underline-offset-4 hover:text-cyan-400 transition-colors">Botón de baja de servicio</a>
             <p className="text-white/40 text-sm">&copy; {new Date().getFullYear()} NewFix. Todos los derechos reservados.</p>
             <p className="text-white/40 text-xs leading-relaxed max-w-md text-center">Proveedor de Internet registrado en ENACOM (Res. 1784/2017) · Sistema Autónomo AS269943 (LACNIC)<br />Precios finales con IVA incluido</p>
-            <img src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal AFIP" className="w-16 opacity-60" />
+            <a href="http://qr.afip.gob.ar/?qr=5XUY-xFMPf8DLmYfPM0_1g,," target="_F960AFIPInfo" rel="noopener" aria-label="Data Fiscal de ARCA (abre en una pestaña nueva)">
+              <img src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal ARCA" className="w-16 opacity-60 hover:opacity-90 transition-opacity" />
+            </a>
             <p className="text-white/40 text-xs">Desarrollado por <a href="https://velkora.ar" target="_blank" rel="noopener noreferrer" className="hover:text-white/50 transition-colors">velkora.ar</a></p>
           </div>
         </div>

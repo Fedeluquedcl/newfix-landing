@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Botón de baja de servicio | Newfix</title>
+  <meta name="description" content="Pedí la baja de tu servicio de Newfix por WhatsApp o por mail, sin vueltas." />
+  <link rel="canonical" href="https://newfix.net/baja" />
+  <link rel="icon" href="/logo.png" />
+  <!-- Google Analytics GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WGSCXGM3CH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WGSCXGM3CH');
+  </script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#0a0a0a;color:#f1f5f9;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+    a{color:inherit}
+    header{padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+    header img{height:36px;width:auto;display:block}
+    main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:48px 24px 64px}
+    h1{font-size:clamp(28px,6vw,40px);font-weight:800;line-height:1.15;margin-bottom:12px}
+    .lead{color:rgba(241,245,249,.7);margin-bottom:32px}
+    .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px;margin-bottom:24px}
+    .card h2{font-size:18px;font-weight:700;margin-bottom:12px}
+    .card ul{padding-left:20px;color:rgba(241,245,249,.8)}
+    .card li{margin-bottom:6px}
+    .actions{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+    .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 20px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;text-align:center}
+    .btn-wa{background:#22c55e;color:#fff}
+    .btn-wa:hover{background:#16a34a}
+    .btn-mail{border:1px solid rgba(34,211,238,.35);color:#22d3ee;background:rgba(34,211,238,.08)}
+    .btn-mail:hover{background:rgba(34,211,238,.15)}
+    .note{font-size:14px;color:rgba(241,245,249,.55)}
+    footer{text-align:center;padding:24px;font-size:13px;color:rgba(241,245,249,.4);border-top:1px solid rgba(255,255,255,.08)}
+    footer a{color:rgba(241,245,249,.6)}
+  </style>
+</head>
+<body>
+  <header><a href="/" aria-label="Volver a Newfix"><img src="/newfix-logo.webp" alt="Newfix" width="108" height="36" /></a></header>
+  <main>
+    <h1>Botón de baja de servicio</h1>
+    <p class="lead">Si querés dar de baja tu servicio de Newfix, pedilo acá. No hace falta que vengas a la oficina ni que inicies sesión.</p>
+
+    <div class="card">
+      <h2>Para identificar tu servicio, mandanos:</h2>
+      <ul>
+        <li>Nombre y apellido del titular</li>
+        <li>DNI del titular</li>
+        <li>Dirección donde está instalado el servicio</li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-wa" href="https://wa.me/5491123241875?text=Hola%2C%20quiero%20dar%20de%20baja%20mi%20servicio%20de%20Newfix.%0ATitular%3A%20%0ADNI%3A%20%0ADirecci%C3%B3n%3A%20" target="_blank" rel="noopener noreferrer">Pedir la baja por WhatsApp</a>
+      <a class="btn btn-mail" href="mailto:contacto@newfix.net?subject=Solicitud%20de%20baja&amp;body=Hola%2C%20quiero%20dar%20de%20baja%20mi%20servicio%20de%20Newfix.%0ATitular%3A%20%0ADNI%3A%20%0ADirecci%C3%B3n%3A%20">Pedir la baja por mail</a>
+    </div>
+
+    <!-- TODO Fede: falta definir qué decir sobre la devolución de equipos (ONU/router). -->
+    <p class="note">Te respondemos dentro de las 24 horas con un código de baja como constancia de tu pedido.</p>
+  </main>
+  <footer>
+    Newfix · C550 N829, Florencio Varela · WhatsApp <a href="https://wa.me/5491123241875">+54 9 11 2324-1875</a> · <a href="mailto:contacto@newfix.net">contacto@newfix.net</a><br>
+    <a href="/">Volver a newfix.net</a>
+  </footer>
+</body>
+</html>

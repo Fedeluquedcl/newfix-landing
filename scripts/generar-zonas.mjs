@@ -202,9 +202,10 @@ function footer(waMsg, event) {
   <div class="container">
     ${FOOTER_NAV}
     <img class="footer-logo" src="/newfix-logo.webp" alt="NewFix Logo" loading="lazy" width="120" height="40" />
+    <p class="footer-baja"><a href="/baja">Botón de baja de servicio</a></p>
     <p class="footer-copy">&copy; ${new Date().getFullYear()} NewFix. Todos los derechos reservados.</p>
     <p class="footer-legal">Proveedor de Internet registrado en ENACOM (Res. 1784/2017) · Sistema Autónomo AS269943 (LACNIC)<br>Precios finales con IVA incluido</p>
-    <img class="footer-afip" src="http://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal AFIP" loading="lazy" width="60" />
+    <a class="footer-afip-link" href="http://qr.afip.gob.ar/?qr=5XUY-xFMPf8DLmYfPM0_1g,," target="_F960AFIPInfo" rel="noopener" aria-label="Data Fiscal de ARCA (abre en una pestaña nueva)"><img class="footer-afip" src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal ARCA" loading="lazy" width="60" /></a>
     <p class="footer-dev">Desarrollado por <a href="https://velkora.ar" target="_blank" rel="noopener noreferrer">velkora.ar</a></p>
   </div>
 </footer>

@@ -667,7 +667,11 @@ footer {
 footer .footer-logo { margin: 0 auto 12px; height: 46px; width: auto; opacity: .8; }
 footer .footer-copy { color: var(--text-faint); font-size: 13px; margin-bottom: 12px; }
 footer .footer-legal { color: var(--text-faint); font-size: 12px; line-height: 1.6; max-width: 34rem; margin: -4px auto 12px; }
+footer .footer-afip-link { display: inline-block; }
 footer .footer-afip { width: 60px; margin: 0 auto 12px; opacity: .55; }
+footer .footer-afip-link:hover .footer-afip { opacity: .9; }
+footer .footer-baja { margin: 0 0 10px; font-size: 14px; }
+footer .footer-baja a { color: rgba(241,245,249,.8); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 footer .footer-dev { font-size: 11px; color: rgba(255,255,255,.14); }
 footer .footer-dev a:hover { color: rgba(255,255,255,.5); }
 
