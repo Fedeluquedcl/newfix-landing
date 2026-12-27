@@ -35,6 +35,19 @@
     .btn-mail{border:1px solid rgba(34,211,238,.35);color:#22d3ee;background:rgba(34,211,238,.08)}
     .btn-mail:hover{background:rgba(34,211,238,.15)}
     .note{font-size:14px;color:rgba(241,245,249,.55)}
+    .form{display:flex;flex-direction:column;gap:14px}
+    .form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:rgba(241,245,249,.85)}
+    .form .opt{font-weight:400;color:rgba(241,245,249,.5)}
+    .form input{font:inherit;font-size:16px;color:#f1f5f9;background:#0f172a;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+    .form input:focus{outline:2px solid #22d3ee;outline-offset:1px;border-color:transparent}
+    .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .btn-send{border:0;cursor:pointer;background:#22d3ee;color:#06202a;margin-top:4px}
+    .btn-send:hover{background:#67e8f9}
+    .btn-send[disabled]{opacity:.6;cursor:wait}
+    .status{font-size:15px;border-radius:12px;padding:14px 16px;margin-top:4px}
+    .status-ok{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);color:#bbf7d0}
+    .status-err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.35);color:#fecaca}
+    .alt-title{font-size:15px;font-weight:600;color:rgba(241,245,249,.7);margin-bottom:12px}
     footer{text-align:center;padding:24px;font-size:13px;color:rgba(241,245,249,.4);border-top:1px solid rgba(255,255,255,.08)}
     footer a{color:rgba(241,245,249,.6)}
   </style>
@@ -54,6 +67,30 @@
       </ul>
     </div>
 
+    <!-- Formulario: queda oculto hasta que exista la entrada de Velkora ISP (ver BAJA_ENDPOINT abajo). -->
+    <form id="baja-form" class="card form" hidden novalidate>
+      <h2>Completá tus datos</h2>
+      <label>Nombre y apellido del titular
+        <input name="titular" autocomplete="name" required maxlength="120" />
+      </label>
+      <label>DNI del titular
+        <input name="dni" inputmode="numeric" pattern="[0-9.]{7,10}" required maxlength="10" />
+      </label>
+      <label>Dirección donde está instalado el servicio
+        <input name="direccion" autocomplete="street-address" required maxlength="200" />
+      </label>
+      <label>Teléfono o WhatsApp de contacto
+        <input name="telefono" type="tel" autocomplete="tel" required maxlength="30" />
+      </label>
+      <label>Mail <span class="opt">(opcional)</span>
+        <input name="email" type="email" autocomplete="email" maxlength="120" />
+      </label>
+      <div class="hp" aria-hidden="true"><label>No completar <input name="empresa" tabindex="-1" autocomplete="off" /></label></div>
+      <button class="btn btn-send" type="submit">Pedir la baja</button>
+      <div id="baja-status" class="status" role="status" aria-live="polite" hidden></div>
+    </form>
+
+    <p id="alt-title" class="alt-title" hidden>También podés pedirla por WhatsApp o por mail:</p>
     <div class="actions">
       <a class="btn btn-wa" href="https://wa.me/5491123241875?text=Hola%2C%20quiero%20dar%20de%20baja%20mi%20servicio%20de%20Newfix.%0ATitular%3A%20%0ADNI%3A%20%0ADirecci%C3%B3n%3A%20" target="_blank" rel="noopener noreferrer">Pedir la baja por WhatsApp</a>
       <a class="btn btn-mail" href="mailto:contacto@newfix.net?subject=Solicitud%20de%20baja&amp;body=Hola%2C%20quiero%20dar%20de%20baja%20mi%20servicio%20de%20Newfix.%0ATitular%3A%20%0ADNI%3A%20%0ADirecci%C3%B3n%3A%20">Pedir la baja por mail</a>
@@ -66,5 +103,60 @@
     Newfix · C550 N829, Florencio Varela · WhatsApp <a href="https://wa.me/5491123241875">+54 9 11 2324-1875</a> · <a href="mailto:contacto@newfix.net">contacto@newfix.net</a><br>
     <a href="/">Volver a newfix.net</a>
   </footer>
+  <script>
+  (function () {
+    // TODO Fede / VELKORA-ISP: poner acá la dirección que reciba los pedidos de baja en Velkora ISP.
+    // Mientras esté vacía, el formulario no se muestra y quedan solo WhatsApp y mail.
+    // No poner claves ni tokens acá: esta página es pública.
+    var BAJA_ENDPOINT = '';
+    if (!BAJA_ENDPOINT) return;
+
+    var form = document.getElementById('baja-form');
+    var status = document.getElementById('baja-status');
+    var btn = form.querySelector('button[type=submit]');
+    form.hidden = false;
+    document.getElementById('alt-title').hidden = false;
+
+    function show(kind, html) {
+      status.className = 'status status-' + kind;
+      status.innerHTML = html;
+      status.hidden = false;
+    }
+    function esc(t) { var d = document.createElement('div'); d.textContent = String(t); return d.innerHTML; }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var f = new FormData(form);
+      if (f.get('empresa')) return; // anti-spam
+      var datos = {
+        titular: String(f.get('titular')).trim(),
+        dni: String(f.get('dni')).replace(/\D/g, ''),
+        direccion: String(f.get('direccion')).trim(),
+        telefono: String(f.get('telefono')).trim(),
+        email: String(f.get('email') || '').trim(),
+        origen: 'newfix.net/baja'
+      };
+      btn.disabled = true; btn.textContent = 'Enviando…'; status.hidden = true;
+      var ctrl = new AbortController(); var t = setTimeout(function () { ctrl.abort(); }, 15000);
+      fetch(BAJA_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos), signal: ctrl.signal })
+        .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          // Solo se muestra "recibido" si el sistema lo confirma explícitamente.
+          if (res.ok && res.j && res.j.ok === true) {
+            var cod = res.j.codigo ? ' Tu código de baja es <strong>' + esc(res.j.codigo) + '</strong>.' : ' Te respondemos dentro de las 24 horas con tu código de baja.';
+            show('ok', 'Recibimos tu pedido de baja.' + cod);
+            form.querySelectorAll('input').forEach(function (i) { i.disabled = true; });
+            btn.hidden = true;
+          } else { throw new Error('sin confirmación'); }
+        })
+        .catch(function () {
+          show('err', 'No pudimos confirmar que tu pedido llegó. Probá de nuevo o pedí la baja por WhatsApp o mail con los botones de abajo.');
+          btn.disabled = false; btn.textContent = 'Pedir la baja';
+        })
+        .finally(function () { clearTimeout(t); });
+    });
+  })();
+  </script>
 </body>
 </html>
