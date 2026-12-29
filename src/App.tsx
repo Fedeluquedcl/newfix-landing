@@ -6,6 +6,7 @@ import { HOGAR_PLANS, DGO_TABS, DGO_PLANS, GIGARED_PLANS } from './data/planes';
 import PromoBanner, { isPromoOn, PROMO_TAG } from './components/PromoBanner';
 import HolidayCountdown from './components/HolidayCountdown';
 import PlanQuiz, { type PlansTab } from './components/PlanQuiz';
+import NewfixVideos from './components/NewfixVideos';
 
 // Páginas estáticas por localidad (generadas por scripts/generar-zonas.mjs)
 const ZONAS = zonasData.zonas as { slug: string; nombre: string }[];
@@ -1217,6 +1218,8 @@ function App() {
       )}
 
       <PlanQuiz onViewPlan={goToPlans} />
+
+      <NewfixVideos />
 
       {/* ── PLANES COMERCIO & DEDICADO ── */}
       <section className="py-20 bg-[#0f172a]">
